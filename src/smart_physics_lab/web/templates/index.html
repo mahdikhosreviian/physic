@@ -1,0 +1,119 @@
+{% extends "base.html" %}
+
+{% block title %}{{ t.app_title }} — {{ t.tagline }}{% endblock %}
+
+{% block content %}
+<section class="hero">
+  <span class="badge badge-outline">{{ t.phase_badge }}</span>
+  <h1>{{ t.hero_title }}</h1>
+  <p class="hero-text">{{ t.hero_text }}</p>
+</section>
+
+{% if error %}
+<div class="alert alert-error" role="alert">
+  <strong>{{ t.error }}:</strong>
+  <span>{{ error }}</span>
+</div>
+{% endif %}
+
+<div class="grid grid-2">
+  <section class="card" id="demo">
+    <div class="card-head">
+      <h2>{{ t.demo_title }}</h2>
+      <span class="badge badge-synthetic">{{ t.synthetic_badge }}</span>
+    </div>
+    <p class="muted">{{ t.demo_desc }}</p>
+
+    <form method="post" action="{{ url_for('demo', lang=lang) }}" class="form-grid">
+      <label class="field">
+        <span>{{ t.frequency }}</span>
+        <input type="number" name="frequency" value="2.0" step="any" min="0.1" max="20" required>
+      </label>
+      <label class="field">
+        <span>{{ t.amplitude }}</span>
+        <input type="number" name="amplitude" value="0.02" step="any" min="0.000001" max="10" required>
+      </label>
+      <label class="field">
+        <span>{{ t.duration }}</span>
+        <input type="number" name="duration" value="10.0" step="any" min="0.5" max="60" required>
+      </label>
+      <label class="field">
+        <span>{{ t.rate }}</span>
+        <input type="number" name="rate" value="200" step="any" min="20" max="2000" required>
+      </label>
+      <label class="field">
+        <span>{{ t.beta }}</span>
+        <input type="number" name="beta" value="0.0" step="any" min="0" max="5" required>
+      </label>
+      <label class="field">
+        <span>{{ t.noise }}</span>
+        <input type="number" name="noise" value="0.02" step="any" min="0" max="5" required>
+      </label>
+      <label class="field">
+        <span>{{ t.mass }}</span>
+        <input type="number" name="mass" value="0.2" step="any" min="0.001" max="10" required>
+      </label>
+      <label class="field">
+        <span>{{ t.u_mass }}</span>
+        <input type="number" name="u_mass" value="0.001" step="any" min="0" max="1" required>
+      </label>
+      <label class="field">
+        <span>{{ t.seed }}</span>
+        <input type="number" name="seed" value="42" step="1" min="0" max="4294967295">
+      </label>
+      <div class="form-actions span-2">
+        <button type="submit" class="btn btn-primary">{{ t.run_demo }}</button>
+      </div>
+    </form>
+  </section>
+
+  <section class="card" id="upload">
+    <div class="card-head">
+      <h2>{{ t.upload_title }}</h2>
+      <span class="badge">{{ t.data_format }}</span>
+    </div>
+    <p class="muted">{{ t.upload_desc }}</p>
+
+    <form method="post" action="{{ url_for('analyze', lang=lang) }}" enctype="multipart/form-data" class="form-grid">
+      <label class="field span-2">
+        <span>{{ t.csv_file }}</span>
+        <input type="file" name="file" accept=".csv,text/csv" required>
+        <small class="muted">{{ t.file_hint }}</small>
+      </label>
+      <label class="field">
+        <span>{{ t.source }}</span>
+        <select name="source">
+          <option value="file">{{ t.source_file }}</option>
+          <option value="manual">{{ t.source_manual }}</option>
+          <option value="sensor">{{ t.source_sensor }}</option>
+        </select>
+      </label>
+      <label class="field">
+        <span>{{ t.label }} <span class="muted">({{ t.optional }})</span></span>
+        <input type="text" name="label" maxlength="200" autocomplete="off">
+      </label>
+      <label class="field">
+        <span>{{ t.mass }} <span class="muted">({{ t.optional }})</span></span>
+        <input type="number" name="mass" step="any" min="0.001" max="10" placeholder="0.2">
+      </label>
+      <label class="field">
+        <span>{{ t.u_mass }} <span class="muted">({{ t.optional }})</span></span>
+        <input type="number" name="u_mass" step="any" min="0" max="1" placeholder="0.001">
+      </label>
+      <p class="note span-2">{{ t.mass_optional_note }} {{ t.source_choice_note }}</p>
+      <div class="form-actions span-2">
+        <button type="submit" class="btn btn-primary">{{ t.analyze }}</button>
+      </div>
+    </form>
+  </section>
+</div>
+
+<section class="card format-card">
+  <h2>{{ t.data_format }}</h2>
+  <p>{{ t.data_format_note }}</p>
+  <pre><code>time_s,acceleration_m_s2
+0.000,0.123
+0.005,0.456</code></pre>
+  <p class="muted">{{ t.declared_source_note }}</p>
+</section>
+{% endblock %}

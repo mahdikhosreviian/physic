@@ -1,0 +1,187 @@
+{% extends "base.html" %}
+
+{% block title %}{{ t.result_title }} — {{ t.app_title }}{% endblock %}
+
+{% block content %}
+{% set dataset = result.dataset %}
+{% set analysis = result.analysis %}
+{% set source_key = 'source_' ~ dataset.source %}
+{% set dataset_warnings = dataset.validation.warnings %}
+
+<div class="page-head">
+  <div>
+    <a class="back-link" href="{{ url_for('index', lang=lang) }}">← {{ t.new_analysis }}</a>
+    <h1>{{ t.result_title }}</h1>
+  </div>
+  {% if dataset.is_synthetic %}
+    <span class="badge badge-synthetic">{{ t.synthetic_badge }}</span>
+  {% else %}
+    <span class="badge">{{ t.get(source_key, dataset.source) }}</span>
+  {% endif %}
+</div>
+
+{% if dataset.is_synthetic %}
+<div class="alert alert-warn" role="status">
+  <strong>{{ t.synthetic_warning }}</strong>
+</div>
+{% endif %}
+
+<section class="card">
+  <h2>{{ t.dataset }}</h2>
+  <dl class="meta-grid">
+    <div>
+      <dt>{{ t.dataset_label }}</dt>
+      <dd>{{ dataset.label or "—" }}</dd>
+    </div>
+    <div>
+      <dt>{{ t.source }}</dt>
+      <dd>{{ t.get(source_key, dataset.source) }}</dd>
+    </div>
+    <div>
+      <dt>{{ t.samples }}</dt>
+      <dd>{{ dataset.n_samples }}</dd>
+    </div>
+    <div>
+      <dt>{{ t.duration_label }}</dt>
+      <dd>{{ '%.4g'|format(dataset.duration_s) }} s</dd>
+    </div>
+    <div>
+      <dt>{{ t.sampling_rate }}</dt>
+      <dd>{{ '%.6g'|format(dataset.sampling_rate_hz) }} Hz</dd>
+    </div>
+    <div>
+      <dt>{{ t.generated_utc }}</dt>
+      <dd><time datetime="{{ result.software.generated_utc }}">{{ result.software.generated_utc }}</time></dd>
+    </div>
+  </dl>
+</section>
+
+<section class="card">
+  <h2>{{ t.estimated }}</h2>
+  <div class="metric-grid">
+    {% for card in cards %}
+    <div class="metric">
+      <span class="metric-label">{{ card.label }}</span>
+      <span class="metric-value">{{ card.value }}</span>
+      {% if card.unit %}<span class="metric-unit">{{ card.unit }}</span>{% endif %}
+      {% if card.sub %}<span class="metric-sub">{{ card.sub }}</span>{% endif %}
+    </div>
+    {% endfor %}
+  </div>
+
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th scope="col">{{ t.quantity }}</th>
+          <th scope="col">{{ t.value }}</th>
+          <th scope="col">{{ t.uncertainty }}</th>
+          <th scope="col">{{ t.unit }}</th>
+          <th scope="col">{{ t.method }}</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for row in rows %}
+        <tr>
+          <th scope="row">{{ row.label }}</th>
+          <td class="num">{{ row.value }}</td>
+          <td class="num">{{ row.uncertainty }}</td>
+          <td>{{ row.unit }}</td>
+          <td class="method">{{ row.method }}</td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section class="card">
+  <h2>{{ t.warnings }}</h2>
+  {% if warnings or dataset_warnings %}
+  <ul class="warning-list">
+    {% for warning in warnings %}
+    <li>{{ warning }}</li>
+    {% endfor %}
+    {% for warning in dataset_warnings %}
+    <li><code>{{ warning.code }}</code> — {{ warning.message }}</li>
+    {% endfor %}
+  </ul>
+  {% else %}
+  <p class="muted">{{ t.no_warnings }}</p>
+  {% endif %}
+</section>
+
+<section class="card">
+  <h2>{{ t.plots }}</h2>
+  <div class="plot-grid">
+    {% if files.get('acceleration_vs_time.png') %}
+    <figure class="plot">
+      <img src="{{ url_for('outputs', run_id=run_id, filename='acceleration_vs_time.png', lang=lang) }}"
+           alt="{{ t.time_plot }}" loading="lazy">
+      <figcaption>{{ t.time_plot }}</figcaption>
+    </figure>
+    {% endif %}
+    {% if files.get('amplitude_spectrum.png') %}
+    <figure class="plot">
+      <img src="{{ url_for('outputs', run_id=run_id, filename='amplitude_spectrum.png', lang=lang) }}"
+           alt="{{ t.spectrum_plot }}" loading="lazy">
+      <figcaption>{{ t.spectrum_plot }}</figcaption>
+    </figure>
+    {% endif %}
+  </div>
+</section>
+
+<section class="card">
+  <h2>{{ t.downloads }}</h2>
+  <ul class="download-list">
+    {% set downloads = [
+      ('report.pdf', t.pdf_report),
+      ('analysis.json', t.json_result),
+      ('summary.csv', t.summary_csv),
+      ('detected_peaks.csv', t.peaks_csv),
+      ('synthetic_acceleration.csv', t.raw_csv),
+      ('dataset_metadata.json', t.metadata_json),
+      ('input.csv', t.input_csv)
+    ] %}
+    {% for filename, label in downloads %}
+      {% if files.get(filename) %}
+      <li>
+        <a href="{{ url_for('outputs', run_id=run_id, filename=filename, lang=lang) }}">{{ label }}</a>
+        <span class="muted">{{ filename }}</span>
+      </li>
+      {% endif %}
+    {% endfor %}
+  </ul>
+</section>
+
+{% if validation %}
+<section class="card">
+  <h2>{{ t.synthetic_validation }}</h2>
+  <p class="muted">{{ t.synthetic_validation_note }}</p>
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th scope="col">{{ t.quantity }}</th>
+          <th scope="col">{{ t.true_value }}</th>
+          <th scope="col">{{ t.estimate }}</th>
+          <th scope="col">{{ t.unit }}</th>
+          <th scope="col">{{ t.relative_error }}</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for row in validation_rows %}
+        <tr>
+          <th scope="row">{{ row.label }}</th>
+          <td class="num">{{ row.true }}</td>
+          <td class="num">{{ row.estimate }}</td>
+          <td>{{ row.unit }}</td>
+          <td class="num">{{ row.error }}</td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</section>
+{% endif %}
+{% endblock %}

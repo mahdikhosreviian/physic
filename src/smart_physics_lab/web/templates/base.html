@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="{{ 'fa' if lang == 'fa' else 'en' }}" dir="{{ 'rtl' if lang == 'fa' else 'ltr' }}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <title>{% block title %}{{ t.app_title }}{% endblock %}</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <a class="skip-link" href="#main">{{ t.skip_to_content }}</a>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="{{ url_for('index', lang=lang) }}">
+        <span class="brand-mark" aria-hidden="true">SPL</span>
+        <span class="brand-text">
+          <strong>{{ t.app_title }}</strong>
+          <small>{{ t.tagline }}</small>
+        </span>
+      </a>
+      <nav class="lang-switch" aria-label="Language / زبان">
+        {% if lang == 'fa' %}
+          <span class="active" aria-current="true">فارسی</span>
+          <a href="{{ switch_lang('en') }}" lang="en" hreflang="en">English</a>
+        {% else %}
+          <a href="{{ switch_lang('fa') }}" lang="fa" hreflang="fa">فارسی</a>
+          <span class="active" aria-current="true">English</span>
+        {% endif %}
+      </nav>
+    </div>
+  </header>
+
+  <main id="main" class="container">
+    {% block content %}{% endblock %}
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p>{{ t.footer }}</p>
+      <p class="muted">{{ t.software_version }} {{ version }} · Flask · Matplotlib · NumPy/SciPy</p>
+    </div>
+  </footer>
+</body>
+</html>
