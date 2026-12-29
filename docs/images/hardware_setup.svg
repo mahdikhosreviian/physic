@@ -1,0 +1,77 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 800" width="1200" height="800" role="img" aria-labelledby="title desc">
+  <title id="title">Mass-spring sensor setup schematic</title>
+  <desc id="desc">A rigid stand holds a spring. A mass with an accelerometer mounted on top hangs from the spring. A strain-relieved cable connects the sensor to an ESP32 board with an SD card logger. A dashed safety shield surrounds the moving mass. This is a schematic, not a photograph and not to scale.</desc>
+
+  <rect x="0" y="0" width="1200" height="800" rx="18" fill="#f7fafc"/>
+  <rect x="1.5" y="1.5" width="1197" height="797" rx="17" fill="none" stroke="#d9e3ee" stroke-width="3"/>
+
+  <text x="60" y="66" font-family="Segoe UI, Tahoma, sans-serif" font-size="30" font-weight="700" fill="#083b5b">Mass–spring sensor setup</text>
+  <text x="60" y="100" font-family="Segoe UI, Tahoma, sans-serif" font-size="18" fill="#6b7c90">Schematic only — not a photograph. Not to scale.</text>
+
+  <!-- rigid stand -->
+  <rect x="78" y="690" width="250" height="26" rx="5" fill="#41556c"/>
+  <rect x="118" y="188" width="24" height="504" rx="3" fill="#41556c"/>
+  <rect x="118" y="188" width="432" height="22" rx="4" fill="#41556c"/>
+  <rect x="98" y="676" width="210" height="14" rx="4" fill="#33465c"/>
+
+  <!-- spring -->
+  <path d="M520 210 L520 224 L498 234 L542 250 L498 266 L542 282 L498 298 L542 314 L498 330 L542 346 L520 356 L520 368"
+        fill="none" stroke="#0b7a75" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+
+  <!-- mass -->
+  <rect x="450" y="372" width="140" height="112" rx="9" fill="#e3f4f2" stroke="#0b7a75" stroke-width="3"/>
+  <text x="520" y="424" text-anchor="middle" font-family="Segoe UI, Tahoma, sans-serif" font-size="34" font-weight="700" fill="#075e5a">m</text>
+  <text x="520" y="456" text-anchor="middle" font-family="Segoe UI, Tahoma, sans-serif" font-size="16" fill="#0b5f5b">mass + sensor</text>
+
+  <!-- accelerometer -->
+  <rect x="456" y="342" width="128" height="30" rx="6" fill="#fff4df" stroke="#d97706" stroke-width="3"/>
+  <text x="520" y="364" text-anchor="middle" font-family="Segoe UI, Tahoma, sans-serif" font-size="15" font-weight="700" fill="#9a5b00">accelerometer</text>
+
+  <!-- safety shield -->
+  <rect x="414" y="322" width="212" height="198" rx="12" fill="none" stroke="#a3271f" stroke-width="3" stroke-dasharray="11 8"/>
+  <text x="300" y="560" text-anchor="middle" font-family="Segoe UI, Tahoma, sans-serif" font-size="17" font-weight="700" fill="#a3271f">Safety shield</text>
+  <line x1="360" y1="554" x2="414" y2="512" stroke="#a3271f" stroke-width="2.5"/>
+
+  <!-- motion arrow -->
+  <line x1="654" y1="374" x2="654" y2="484" stroke="#0b4f78" stroke-width="4"/>
+  <path d="M654 374 L644 394 L664 394 Z" fill="#0b4f78"/>
+  <path d="M654 484 L644 464 L664 464 Z" fill="#0b4f78"/>
+  <text x="674" y="438" font-family="Segoe UI, Tahoma, sans-serif" font-size="16" fill="#0b4f78">oscillation</text>
+
+  <!-- cable with strain relief -->
+  <path d="M584 356 C 604 322 628 326 632 352 C 635 372 608 378 604 356"
+        fill="none" stroke="#0b7a75" stroke-width="4" stroke-linecap="round"/>
+  <path d="M604 356 C 630 330 690 336 744 388 C 786 428 816 460 852 474"
+        fill="none" stroke="#0b7a75" stroke-width="4" stroke-linecap="round"/>
+  <rect x="576" y="348" width="16" height="16" rx="3" fill="#ffffff" stroke="#0b7a75" stroke-width="3"/>
+  <text x="706" y="318" text-anchor="middle" font-family="Segoe UI, Tahoma, sans-serif" font-size="16" font-weight="700" fill="#0b7a75">strain-relieved cable</text>
+  <line x1="672" y1="324" x2="632" y2="346" stroke="#0b7a75" stroke-width="2.5"/>
+
+  <!-- ESP32 board -->
+  <rect x="852" y="432" width="236" height="164" rx="12" fill="#0b3d5e" stroke="#083b5b" stroke-width="3"/>
+  <rect x="874" y="456" width="192" height="66" rx="6" fill="#0c2237"/>
+  <text x="970" y="486" text-anchor="middle" font-family="Segoe UI, Tahoma, sans-serif" font-size="24" font-weight="700" fill="#d9f2ef">ESP32</text>
+  <text x="970" y="510" text-anchor="middle" font-family="Segoe UI, Tahoma, sans-serif" font-size="15" fill="#a9efe8">SD card logger</text>
+  <g fill="#d9b45b">
+    <rect x="852" y="448" width="14" height="10" rx="2"/>
+    <rect x="852" y="470" width="14" height="10" rx="2"/>
+    <rect x="852" y="492" width="14" height="10" rx="2"/>
+    <rect x="852" y="514" width="14" height="10" rx="2"/>
+    <rect x="852" y="536" width="14" height="10" rx="2"/>
+    <rect x="852" y="558" width="14" height="10" rx="2"/>
+  </g>
+  <text x="970" y="570" text-anchor="middle" font-family="Segoe UI, Tahoma, sans-serif" font-size="15" fill="#d7e9f2">3.3 V · I2C · timer</text>
+  <text x="970" y="640" text-anchor="middle" font-family="Segoe UI, Tahoma, sans-serif" font-size="17" font-weight="700" fill="#083b5b">ESP32 + SD logger</text>
+
+  <!-- rigid stand label -->
+  <text x="112" y="386" text-anchor="end" font-family="Segoe UI, Tahoma, sans-serif" font-size="17" font-weight="700" fill="#41556c">Rigid stand</text>
+  <line x1="112" y1="380" x2="118" y2="380" stroke="#41556c" stroke-width="2.5"/>
+
+  <!-- spring label -->
+  <text x="568" y="162" text-anchor="middle" font-family="Segoe UI, Tahoma, sans-serif" font-size="17" font-weight="700" fill="#0b7a75">Spring</text>
+  <line x1="540" y1="170" x2="524" y2="214" stroke="#0b7a75" stroke-width="2.5"/>
+
+  <!-- footer note -->
+  <line x1="60" y1="742" x2="1140" y2="742" stroke="#d9e3ee" stroke-width="2"/>
+  <text x="60" y="772" font-family="Segoe UI, Tahoma, sans-serif" font-size="15" fill="#6b7c90">Sensor is mounted on the moving mass, not on the stand. Add the sensor and mount mass to the total moving mass.</text>
+</svg>

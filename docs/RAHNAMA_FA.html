@@ -1,0 +1,2032 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>راهنمای کامل Smart Physics Lab — آزمایشگاه و ساخت دستگاه</title>
+<style>
+  @font-face {
+    font-family: "Vazirmatn";
+    src: url("fonts/Vazirmatn-Regular.ttf") format("truetype");
+    font-weight: 400;
+    font-style: normal;
+  }
+  @font-face {
+    font-family: "Vazirmatn";
+    src: url("fonts/Vazirmatn-Medium.ttf") format("truetype");
+    font-weight: 500;
+    font-style: normal;
+  }
+  @font-face {
+    font-family: "Vazirmatn";
+    src: url("fonts/Vazirmatn-Bold.ttf") format("truetype");
+    font-weight: 700;
+    font-style: normal;
+  }
+
+  @page {
+    size: A4;
+    margin: 16mm 14mm 18mm;
+  }
+  @page :first {
+    margin: 0;
+  }
+  * {
+    box-sizing: border-box;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+  html {
+    direction: rtl;
+  }
+  body {
+    margin: 0;
+    font-family: "Vazirmatn", Tahoma, "Segoe UI", sans-serif;
+    font-size: 10.5pt;
+    line-height: 1.95;
+    color: #10243a;
+    background: #ffffff;
+  }
+  h1, h2, h3, h4 {
+    margin: 0;
+    line-height: 1.5;
+    color: #083b5b;
+    font-weight: 700;
+  }
+  h1 { font-size: 28pt; }
+  h2 {
+    font-size: 17pt;
+    margin: 0 0 10px;
+    padding-bottom: 6px;
+    border-bottom: 2px solid #d9e3ee;
+    break-after: avoid;
+  }
+  h3 {
+    font-size: 12.5pt;
+    margin: 16px 0 6px;
+    color: #0b4f78;
+    break-after: avoid;
+  }
+  h4 {
+    font-size: 11pt;
+    margin: 12px 0 4px;
+    color: #0b7a75;
+    break-after: avoid;
+  }
+  p { margin: 0 0 9px; }
+  ul, ol { margin: 4px 0 10px; padding-inline-start: 22px; }
+  li { margin-bottom: 4px; }
+  ul.tight, ol.tight { line-height: 1.75; }
+  ul.tight li, ol.tight li { margin-bottom: 1px; }
+  strong { color: #083b5b; font-weight: 700; }
+  a { color: #0b4f78; text-decoration: none; }
+  .en {
+    direction: ltr;
+    unicode-bidi: embed;
+    font-family: "Segoe UI", Tahoma, sans-serif;
+  }
+  .muted { color: #6b7c90; }
+  .small { font-size: 9pt; line-height: 1.8; }
+  .center { text-align: center; }
+  .nowrap { white-space: nowrap; }
+  .page-break { break-after: page; }
+  .keep { break-inside: avoid; }
+
+  /* Cover */
+  .cover {
+    position: relative;
+    min-height: 297mm;
+    padding: 28mm 24mm 24mm;
+    color: #eef7fb;
+    background:
+      radial-gradient(circle at 82% 12%, rgba(101, 211, 202, 0.35), transparent 32%),
+      radial-gradient(circle at 10% 88%, rgba(101, 211, 202, 0.18), transparent 35%),
+      linear-gradient(135deg, #071c2f 0%, #0b3d5e 58%, #0a5b60 100%);
+    overflow: hidden;
+    break-after: page;
+  }
+  .cover::after {
+    content: "";
+    position: absolute;
+    inset-inline-start: -80mm;
+    bottom: -110mm;
+    width: 240mm;
+    height: 240mm;
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    border-radius: 50%;
+  }
+  .cover-mark {
+    display: inline-grid;
+    place-items: center;
+    width: 22mm;
+    height: 22mm;
+    border-radius: 6mm;
+    background: linear-gradient(145deg, #a9efe8, #65d3ca);
+    color: #052f45;
+    font-size: 15pt;
+    font-weight: 800;
+    letter-spacing: 0.08em;
+  }
+  .cover-kicker {
+    margin-top: 16mm;
+    font-size: 11pt;
+    letter-spacing: 0.04em;
+    color: #a9efe8;
+  }
+  .cover h1 {
+    max-width: 155mm;
+    margin: 7mm 0 6mm;
+    color: #ffffff;
+    font-size: 33pt;
+    line-height: 1.4;
+  }
+  .cover-subtitle {
+    max-width: 150mm;
+    font-size: 13.5pt;
+    line-height: 1.95;
+    color: #d7e9f2;
+  }
+  .cover-status {
+    max-width: 152mm;
+    margin-top: 13mm;
+    padding: 6mm 7mm;
+    border: 1px solid rgba(255, 255, 255, 0.25);
+    border-radius: 4mm;
+    background: rgba(255, 255, 255, 0.08);
+    font-size: 10pt;
+    line-height: 2;
+  }
+  .cover-status strong { color: #a9efe8; }
+  .cover-meta {
+    position: absolute;
+    inset-inline: 24mm;
+    bottom: 20mm;
+    display: flex;
+    justify-content: space-between;
+    gap: 10mm;
+    padding-top: 5mm;
+    border-top: 1px solid rgba(255, 255, 255, 0.22);
+    font-size: 9.5pt;
+    color: #b7d4e4;
+  }
+
+  /* Table of contents */
+  .toc {
+    padding-top: 4mm;
+    break-after: page;
+  }
+  .toc h2 { margin-bottom: 12px; }
+  .toc-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    columns: 2;
+    column-gap: 12mm;
+  }
+  .toc-list li {
+    display: flex;
+    gap: 4mm;
+    margin: 0 0 6px;
+    padding-bottom: 4px;
+    border-bottom: 1px dotted #c9d7e4;
+    break-inside: avoid;
+    font-size: 10pt;
+  }
+  .toc-list .num {
+    flex: 0 0 8mm;
+    color: #0b7a75;
+    font-weight: 800;
+  }
+
+  /* Sections */
+  .section { margin-bottom: 12mm; }
+  .section h2 .num {
+    display: inline-grid;
+    place-items: center;
+    width: 9mm;
+    height: 9mm;
+    margin-inline-end: 3mm;
+    border-radius: 3mm;
+    background: #0b4f78;
+    color: #ffffff;
+    font-size: 10.5pt;
+    vertical-align: 1mm;
+  }
+  .lead {
+    font-size: 11.5pt;
+    color: #41556c;
+    margin-bottom: 12px;
+  }
+
+  /* Callouts */
+  .callout {
+    margin: 10px 0;
+    padding: 10px 12px;
+    border-radius: 3mm;
+    border: 1px solid #d9e3ee;
+    background: #f7fafc;
+    break-inside: avoid;
+  }
+  .callout-title {
+    display: block;
+    margin-bottom: 3px;
+    font-weight: 800;
+    color: #083b5b;
+  }
+  .callout.info {
+    background: #eef7fb;
+    border-color: #b9d8e8;
+  }
+  .callout.success {
+    background: #e3f4f2;
+    border-color: #9ad8d2;
+  }
+  .callout.warn {
+    background: #fff4df;
+    border-color: #e8c58a;
+  }
+  .callout.danger {
+    background: #fdeceb;
+    border-color: #e3aaa5;
+  }
+  .callout.warn .callout-title { color: #9a5b00; }
+  .callout.danger .callout-title { color: #a3271f; }
+
+  /* Tables */
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 8px 0 12px;
+    font-size: 9.5pt;
+    line-height: 1.75;
+  }
+  thead th {
+    padding: 7px 8px;
+    text-align: start;
+    background: #eef4f9;
+    color: #083b5b;
+    border: 1px solid #d9e3ee;
+    font-weight: 800;
+  }
+  tbody td, tbody th {
+    padding: 7px 8px;
+    text-align: start;
+    vertical-align: top;
+    border: 1px solid #d9e3ee;
+  }
+  tbody th {
+    background: #fbfdff;
+    font-weight: 700;
+  }
+  tbody tr:nth-child(even) td {
+    background: #fbfdff;
+  }
+  tr { break-inside: avoid; }
+  table.compact {
+    font-size: 8.8pt;
+    line-height: 1.65;
+  }
+  table.compact thead th,
+  table.compact tbody td,
+  table.compact tbody th {
+    padding: 4px 6px;
+  }
+  table.glossary thead th,
+  table.glossary tbody td {
+    padding: 3px 6px;
+    line-height: 1.55;
+  }
+
+  /* Status pills */
+  .pill {
+    display: inline-block;
+    padding: 1px 8px;
+    border-radius: 999px;
+    font-size: 8.5pt;
+    font-weight: 800;
+    white-space: nowrap;
+  }
+  .pill.done { background: #e3f4f2; color: #075e5a; }
+  .pill.next { background: #fff4df; color: #9a5b00; }
+  .pill.todo { background: #fdeceb; color: #a3271f; }
+  .pill.info { background: #eef7fb; color: #0b4f78; }
+
+  /* Code */
+  pre {
+    margin: 8px 0 12px;
+    padding: 10px 12px;
+    border-radius: 3mm;
+    background: #0c2237;
+    color: #d9f2ef;
+    direction: ltr;
+    text-align: left;
+    font-family: Consolas, "Cascadia Mono", monospace;
+    font-size: 8.8pt;
+    line-height: 1.55;
+    white-space: pre-wrap;
+    break-inside: avoid;
+  }
+  code {
+    font-family: Consolas, "Cascadia Mono", monospace;
+    font-size: 0.92em;
+    direction: ltr;
+    unicode-bidi: embed;
+  }
+  p code, li code, td code {
+    padding: 0 3px;
+    border-radius: 2px;
+    background: #eef4f9;
+    color: #0b4f78;
+  }
+
+  /* Steps */
+  .step {
+    display: flex;
+    gap: 4mm;
+    margin: 8px 0;
+    padding: 9px 10px;
+    border: 1px solid #d9e3ee;
+    border-radius: 3mm;
+    background: #ffffff;
+    break-inside: avoid;
+  }
+  .step-num {
+    flex: 0 0 8mm;
+    height: 8mm;
+    display: grid;
+    place-items: center;
+    border-radius: 50%;
+    background: #0b7a75;
+    color: #ffffff;
+    font-weight: 800;
+    font-size: 9.5pt;
+  }
+  .step-body { flex: 1; }
+  .step-body strong { display: block; margin-bottom: 2px; }
+
+  /* Checklist */
+  .checklist {
+    list-style: none;
+    margin: 6px 0 10px;
+    padding: 0;
+  }
+  .checklist li {
+    position: relative;
+    margin: 0 0 5px;
+    padding-inline-start: 8mm;
+  }
+  .checklist li::before {
+    content: "";
+    position: absolute;
+    inset-inline-start: 0;
+    top: 2px;
+    width: 4mm;
+    height: 4mm;
+    border: 1.2px solid #0b4f78;
+    border-radius: 1mm;
+    background: #ffffff;
+  }
+
+  /* Flow diagram */
+  .flow {
+    display: flex;
+    align-items: stretch;
+    gap: 2mm;
+    margin: 10px 0;
+    break-inside: avoid;
+  }
+  .flow-box {
+    flex: 1;
+    padding: 7px 6px;
+    border: 1px solid #b9d8e8;
+    border-radius: 2.5mm;
+    background: #eef7fb;
+    text-align: center;
+    font-size: 8.8pt;
+    line-height: 1.6;
+  }
+  .flow-arrow {
+    align-self: center;
+    color: #0b7a75;
+    font-size: 14pt;
+    font-weight: 800;
+  }
+
+  /* Two columns */
+  .two-col {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 4mm;
+  }
+  .two-col > * { min-width: 0; }
+
+  /* Figures */
+  figure {
+    margin: 12px 0 16px;
+    break-inside: avoid;
+  }
+  figure img {
+    display: block;
+    width: 100%;
+    height: auto;
+    border: 1px solid #d9e3ee;
+    border-radius: 3mm;
+    background: #ffffff;
+  }
+  figcaption {
+    margin-top: 6px;
+    font-size: 9pt;
+    line-height: 1.8;
+    color: #41556c;
+    text-align: center;
+  }
+  figcaption .fig-label {
+    font-weight: 800;
+    color: #0b4f78;
+  }
+  .figure-mid {
+    width: 62%;
+    margin-inline: auto;
+  }
+  .figure-small {
+    width: 46%;
+    margin-inline: auto;
+  }
+
+  /* Formula box */
+  .formula {
+    direction: ltr;
+    text-align: center;
+    font-family: "Segoe UI", Tahoma, sans-serif;
+    font-size: 12pt;
+    margin: 8px 0;
+    padding: 8px 10px;
+    background: #f7fafc;
+    border: 1px dashed #c9d7e4;
+    border-radius: 2.5mm;
+  }
+  .formula .fa {
+    direction: rtl;
+    font-family: "Vazirmatn", Tahoma, sans-serif;
+    font-size: 9.5pt;
+    color: #6b7c90;
+    display: block;
+    margin-top: 3px;
+  }
+
+  .footer-note {
+    margin-top: 8mm;
+    padding-top: 3mm;
+    border-top: 1px solid #d9e3ee;
+    font-size: 8.5pt;
+    color: #6b7c90;
+  }
+</style>
+</head>
+<body>
+
+<!-- ================= COVER ================= -->
+<section class="cover">
+  <div class="cover-mark">SPL</div>
+  <div class="cover-kicker">Smart Physics Lab — راهنمای عملی آزمایشگاه و ساخت</div>
+  <h1>از آزمایشگاه تا ساخت دستگاه اندازه‌گیری</h1>
+  <div class="cover-subtitle">
+    راهنمای کامل گام‌به‌گام: اجرای آزمایش نوسانگر جرم-فنر، ثبت و تحلیل داده،
+    انتخاب سنسور، فهرست قطعات، سیم‌کشی، مونتاژ، فریم‌ور، کالیبراسیون و عیب‌یابی
+  </div>
+  <div class="cover-status">
+    <strong>وضعیت فعلی:</strong> هسته تحلیل علمی و رابط وب دوزبانه آماده است
+    (۷۳ آزمون موفق). دستگاه سخت‌افزاری هنوز ساخته نشده و داده واقعی سنسور وجود
+    ندارد. این راهنما مسیر آزمایشگاه و ساخت نمونه اولیه را مشخص می‌کند.
+  </div>
+  <div class="cover-meta">
+    <span>نسخه نرم‌افزار: <span class="en">0.1.0</span></span>
+    <span>تاریخ تهیه: <span class="en">2026-10-28</span></span>
+    <span>واحدها: <span class="en">SI</span></span>
+  </div>
+</section>
+
+<!-- ================= TOC ================= -->
+<section class="toc">
+  <h2>فهرست مطالب</h2>
+  <ol class="toc-list">
+    <li><span class="num">۱</span><span>خلاصه وضعیت: الان کجای مسیر هستیم؟</span></li>
+    <li><span class="num">۲</span><span>نرم‌افزار چه کار می‌کند و چه کار نمی‌کند؟</span></li>
+    <li><span class="num">۳</span><span>راه‌اندازی و استفاده از سایت</span></li>
+    <li><span class="num">۴</span><span>خروجی‌ها را چطور بخوانیم؟</span></li>
+    <li><span class="num">۵</span><span>نقشه راه: چه کاری، به چه ترتیبی؟</span></li>
+    <li><span class="num">۶</span><span>آزمایشگاه: آماده‌سازی و اجرای آزمایش</span></li>
+    <li><span class="num">۷</span><span>نیازمندی‌های سخت‌افزار</span></li>
+    <li><span class="num">۸</span><span>انتخاب سنسور و میکروکنترلر</span></li>
+    <li><span class="num">۹</span><span>قطعات، ابزار و بودجه</span></li>
+    <li><span class="num">۱۰</span><span>ساخت دستگاه: مونتاژ گام‌به‌گام</span></li>
+    <li><span class="num">۱۱</span><span>فریم‌ور و ثبت داده</span></li>
+    <li><span class="num">۱۲</span><span>کالیبراسیون و اعتبارسنجی</span></li>
+    <li><span class="num">۱۳</span><span>اتصال به نرم‌افزار و تحلیل</span></li>
+    <li><span class="num">۱۴</span><span>عیب‌یابی</span></li>
+    <li><span class="num">۱۵</span><span>ایمنی، محدودیت‌ها و سیاست علمی</span></li>
+    <li><span class="num">۱۶</span><span>مرجع سریع دستورات و فایل‌ها</span></li>
+  </ol>
+  <div class="callout info" style="margin-top:8mm">
+    <span class="callout-title">این راهنما برای چه کسی است؟</span>
+    برای دانشجو یا پژوهشگری که نرم‌افزار را تحویل گرفته و می‌خواهد بداند
+    قدم بعدی چیست: اجرای آزمایش در آزمایشگاه، ساخت داده مرجع، انتخاب قطعه،
+    مونتاژ نمونه اولیه، نوشتن فریم‌ور و اعتبارسنجی دستگاه.
+  </div>
+  <div class="callout warn">
+    <span class="callout-title">قبل از هر کاری</span>
+    این راهنما دستور خرید نیست. هیچ قطعه‌ای بدون بررسی دیتاشیت، تطبیق با
+    نیازمندی‌ها و تأیید بودجه خریداری نمی‌شود. تصاویر سخت‌افزاری این سند
+    <strong>شِماتیک</strong> هستند، نه عکس دستگاه واقعی.
+  </div>
+
+  <h3 style="margin-top:8mm">راهنمای نشانه‌های این سند</h3>
+  <table class="compact">
+    <thead>
+      <tr><th>نشانه</th><th>معنی</th><th>در این سند</th></tr>
+    </thead>
+    <tbody>
+      <tr><td><span class="pill info">اطلاع</span></td><td>نکته یا توضیح تکمیلی</td><td>پیش‌فرض‌ها، تعریف‌ها و روش‌ها</td></tr>
+      <tr><td><span class="pill done">انجام شد</span></td><td>کار تکمیل‌شده و آزمون‌شده</td><td>وضعیت نرم‌افزار و آزمون‌ها</td></tr>
+      <tr><td><span class="pill next">قدم بعدی</span></td><td>کاری که باید انجام شود</td><td>آزمایش دستی، خرید و ساخت</td></tr>
+      <tr><td><span class="pill todo">انجام نشده</span></td><td>خارج از محدوده نسخه فعلی</td><td>سخت‌افزار و استقرار عمومی</td></tr>
+    </tbody>
+  </table>
+  <div class="callout info">
+    <span class="callout-title">تصاویر این سند</span>
+    تصاویر سخت‌افزاری <strong>شماتیک</strong> هستند و عکس واقعی نیستند.
+    نمودارهای داده مصنوعی با برچسب <span class="en">SYNTHETIC</span> مشخص
+    شده‌اند و نباید به‌عنوان اندازه‌گیری واقعی ارائه شوند.
+  </div>
+</section>
+
+<!-- ================= 1 ================= -->
+<section class="section">
+  <h2><span class="num">۱</span>خلاصه وضعیت: الان کجای مسیر هستیم؟</h2>
+  <p class="lead">
+    نسخه ۰.۱ پروژه یک هسته تحلیل علمی کامل و یک رابط وب محلی دارد.
+    این نسخه هنوز ادعای اندازه‌گیری واقعی نمی‌کند، چون هیچ سنسور یا داده
+    آزمایشگاهی واقعی در آن وجود ندارد.
+  </p>
+
+  <table>
+    <thead>
+      <tr><th>بخش</th><th>وضعیت</th><th>توضیح</th></tr>
+    </thead>
+    <tbody>
+      <tr><td>مدل داده و اعتبارسنجی CSV</td><td><span class="pill done">انجام شد</span></td><td>خطاها، هشدارها، jitter، gap و اشباع</td></tr>
+      <tr><td>تحلیل نوسان</td><td><span class="pill done">انجام شد</span></td><td>قله‌ها، FFT، برازش سینوسی میرا</td></tr>
+      <tr><td>تخمین میرایی و ثابت فنر</td><td><span class="pill done">انجام شد</span></td><td>مشروط به معنی‌داری آماری</td></tr>
+      <tr><td>خروجی JSON، CSV، PNG و PDF</td><td><span class="pill done">انجام شد</span></td><td>گزارش PDF انگلیسی</td></tr>
+      <tr><td>رابط وب دوزبانه</td><td><span class="pill done">انجام شد</span></td><td>فارسی/انگلیسی، اجرای محلی</td></tr>
+      <tr><td>آزمون‌های خودکار</td><td><span class="pill done">۷۳ موفق</span></td><td>واحد، علمی و یکپارچه</td></tr>
+      <tr><td>اندازه‌گیری دستی</td><td><span class="pill next">قدم بعدی</span></td><td>نیازمند آزمایشگاه و تجهیزات موجود</td></tr>
+      <tr><td>سخت‌افزار و سنسور واقعی</td><td><span class="pill todo">انجام نشده</span></td><td>نیازمند انتخاب قطعه، بودجه و تأیید</td></tr>
+      <tr><td>استقرار عمومی سایت</td><td><span class="pill todo">انجام نشده</span></td><td>نیازمند میزبان، HTTPS و احراز هویت</td></tr>
+    </tbody>
+  </table>
+
+  <div class="callout success">
+    <span class="callout-title">مهم‌ترین پیام</span>
+    نرم‌افزار آماده است، اما تا زمانی که داده واقعی و مرجع نداشته باشیم،
+    هیچ عددی درباره «دقت آزمایشگاهی» یا «خطای سنسور» قابل ارائه نیست.
+    اولین کار، اجرای آزمایش دستی و ساختن یک داده مرجع است؛ نه خرید سنسور.
+  </div>
+
+  <h3>این راهنما چه چیزی به شما می‌دهد؟</h3>
+  <ul>
+    <li><strong>پروتکل آزمایشگاه:</strong> چیدمان، اندازه‌گیری استاتیک و دینامیک، ثبت داده و محاسبات.</li>
+    <li><strong>فهرست قطعات:</strong> BOM با نقش هر قطعه، مشخصات نمونه و نکات خرید.</li>
+    <li><strong>ساخت گام‌به‌گام:</strong> مونتاژ مکانیکی، سیم‌کشی ESP32 و سنسور، سپر ایمنی.</li>
+    <li><strong>فریم‌ور:</strong> نمونه‌برداری با تایمر، timestamp، تبدیل واحد و قالب CSV.</li>
+    <li><strong>کالیبراسیون:</strong> آزمون گرانش، زاویه معلوم، نویز، تکرارپذیری و مقایسه با مرجع.</li>
+    <li><strong>عیب‌یابی:</strong> جدول علامت، علت احتمالی و اقدام.</li>
+  </ul>
+</section>
+
+<!-- ================= 2 ================= -->
+<section class="section">
+  <h2><span class="num">۲</span>نرم‌افزار چه کار می‌کند و چه کار نمی‌کند؟</h2>
+
+  <h3>قابلیت‌های فعلی</h3>
+  <ul>
+    <li>تولید سیگنال شتاب نوسانگر جرم-فنر با پارامترهای معلوم، فقط برای آزمون کد.</li>
+    <li>خواندن CSV دوستونی با قالب <code>time_s,acceleration_m_s2</code>.</li>
+    <li>اعتبارسنجی داده و تشخیص خطاهایی مثل NaN، زمان غیرصعودی، نمونه کم و سیگنال ثابت.</li>
+    <li>تخمین دوره و فرکانس با سه روش: فاصله قله‌ها (روش اصلی)، FFT و برازش غیرخطی.</li>
+    <li>تخمین میرایی فقط اگر از نظر آماری معنی‌دار باشد.</li>
+    <li>محاسبه ثابت فنر با <code>k = 4π²m/T²</code> و انتشار عدم‌قطعیت.</li>
+    <li>تولید نمودار، JSON، CSV و گزارش PDF.</li>
+    <li>رابط وب محلی دوزبانه برای اجرای تحلیل و دانلود خروجی‌ها.</li>
+  </ul>
+
+  <h3>کارهایی که فعلاً انجام نمی‌دهد</h3>
+  <ul>
+    <li>اتصال مستقیم به سنسور یا میکروکنترلر.</li>
+    <li>تحلیل جدول دوره‌های اندازه‌گیری‌شده با کرنومتر؛ ورودی نرم‌افزار فقط سری زمانی شتاب است.</li>
+    <li>تبدیل واحد (فقط SI پذیرفته می‌شود).</li>
+    <li>ادعای دقت آزمایشگاهی یا کالیبراسیون واقعی.</li>
+    <li>استقرار عمومی چندکاربره با احراز هویت.</li>
+    <li>مدل‌سازی جرم فنر، میرایی غیرخطی و اثر دامنه.</li>
+  </ul>
+
+  <div class="callout warn">
+    <span class="callout-title">داده مصنوعی با داده واقعی یکی نیست</span>
+    هر خروجی مربوط به داده مصنوعی با برچسب <code>SYNTHETIC</code> و
+    <code>is_synthetic=true</code> تولید می‌شود. جدول
+    <code>synthetic_validation</code> فقط صحت نرم‌افزار را نشان می‌دهد،
+    نه دقت آزمایشگاهی.
+  </div>
+</section>
+
+<!-- ================= 3 ================= -->
+<section class="section">
+  <h2><span class="num">۳</span>راه‌اندازی و استفاده از سایت</h2>
+
+  <h3>پیش‌نیاز</h3>
+  <p>
+    Python و بسته‌های لازم از قبل در Anaconda نصب شده‌اند. نیازی به نصب
+    Python جدید یا ساخت محیط مجازی نیست. اگر مسیر Python فرق داشت،
+    متغیر <code>SPL_PYTHON</code> را تنظیم کن.
+  </p>
+
+  <h3>اجرای سایت</h3>
+  <pre>cd C:\path\to\project\physic
+.\scripts\run_web.ps1</pre>
+  <p>بعد از دیدن این خط در PowerShell:</p>
+  <pre>Smart Physics Lab web UI: http://127.0.0.1:5000</pre>
+  <p>در مرورگر باز کن:</p>
+  <pre>http://127.0.0.1:5000</pre>
+  <div class="callout info">
+    <span class="callout-title">پنجره PowerShell را نبند</span>
+    تا وقتی سایت لازم است، پنجره باز بماند. برای خاموش کردن:
+    <code>Ctrl + C</code>. اگر پورت ۵۰۰۰ اشغال بود:
+    <code>.\scripts\run_web.ps1 --port 5001</code> و آدرس
+    <code>http://127.0.0.1:5001</code>.
+  </div>
+
+  <h3>استفاده بدون CSV: دموی داده مصنوعی</h3>
+  <p>
+    اگر CSV نداری، از بخش «دموی داده مصنوعی» استفاده کن. مقادیر پیش‌فرض
+    آماده‌اند؛ فقط دکمه «ساخت و تحلیل دمو» را بزن. برنامه یک سیگنال
+    مصنوعی می‌سازد و همان لحظه تحلیل می‌کند.
+  </p>
+
+  <figure class="figure-small">
+    <img src="images/web_demo_panel.png" alt="بخش دموی داده مصنوعی در سایت">
+    <figcaption>
+      <span class="fig-label">تصویر ۱.</span>
+      بخش «دموی داده مصنوعی» در صفحه اصلی سایت. مقادیر پیش‌فرض آماده‌اند؛
+      فقط دکمه «ساخت و تحلیل دمو» را بزن. این داده مصنوعی است و اندازه‌گیری واقعی نیست.
+    </figcaption>
+  </figure>
+
+  <div class="callout success">
+    <span class="callout-title">برای شروع همین کافی است</span>
+    لازم نیست فرکانس یا میرایی واقعی را وارد کنی. آن مقادیر فقط
+    پارامترهای تولید سیگنال مصنوعی هستند؛ خود برنامه فرکانس و میرایی را
+    از داده تخمین می‌زند.
+  </div>
+
+  <h3>استفاده با CSV (وقتی داده واقعی/دستی داری)</h3>
+  <ol>
+    <li>فایل CSV با ستون‌های <code>time_s</code> و <code>acceleration_m_s2</code> بساز.</li>
+    <li>در بخش «تحلیل فایل CSV»، فایل را انتخاب کن.</li>
+    <li>منبع داده را مشخص کن: فایل، دستی یا سنسور.</li>
+    <li>در صورت داشتن جرم، مقدار جرم و عدم‌قطعیت آن را وارد کن.</li>
+    <li>دکمه «تحلیل کن» را بزن.</li>
+  </ol>
+  <pre>time_s,acceleration_m_s2
+0.000,0.123
+0.005,0.456</pre>
+  <p class="small muted">
+    حداقل ۳۲ نمونه؛ زمان اکیداً صعودی؛ واحد SI؛ حداکثر حجم فایل ۲۰ مگابایت.
+    داده خام هرگز بازنویسی نمی‌شود.
+  </p>
+
+  <h3>هر اجرا کجا ذخیره می‌شود؟</h3>
+  <pre>data\processed\web\&lt;run_id&gt;\</pre>
+  <p>
+    هر اجرا یک شناسه یکتا دارد و خروجی اجراهای قبلی را بازنویسی نمی‌کند.
+  </p>
+
+  <h3>تغییر زبان</h3>
+  <p>
+    دکمه‌های «فارسی» و «English» در بالای صفحه، زبان رابط را عوض می‌کنند.
+    زبان پیش‌فرض فارسی است. تغییر زبان روی داده یا نتیجه اثری ندارد.
+  </p>
+</section>
+
+<!-- ================= 4 ================= -->
+<section class="section">
+  <h2><span class="num">۴</span>خروجی‌ها را چطور بخوانیم؟</h2>
+
+  <figure class="figure-mid">
+    <img src="images/web_result_top.png" alt="صفحه نتیجه تحلیل در سایت">
+    <figcaption>
+      <span class="fig-label">تصویر ۲.</span>
+      صفحه نتیجه تحلیل. کارت‌های بالایی کمیت‌های اصلی را با عدم‌قطعیت نشان
+      می‌دهند؛ جدول پایین روش هر کمیت را ثبت می‌کند. نوار زرد بالای صفحه
+      هشدار می‌دهد که داده مصنوعی است.
+    </figcaption>
+  </figure>
+
+  <table>
+    <thead>
+      <tr><th>فایل</th><th>محتوا</th><th>کاربرد</th></tr>
+    </thead>
+    <tbody>
+      <tr><td><code>analysis.json</code></td><td>نتیجه کامل، روش‌ها، عدم‌قطعیت‌ها، هشدارها و فراداده</td><td>پردازش خودکار و آرشیو</td></tr>
+      <tr><td><code>summary.csv</code></td><td>جدول خلاصه کمیت‌ها</td><td>گزارش سریع و اکسل</td></tr>
+      <tr><td><code>report.pdf</code></td><td>گزارش A4 انگلیسی</td><td>ارائه به استاد/دانشگاه</td></tr>
+      <tr><td><code>acceleration_vs_time.png</code></td><td>نمودار شتاب-زمان، قله‌ها و برازش</td><td>بررسی چشمی کیفیت</td></tr>
+      <tr><td><code>amplitude_spectrum.png</code></td><td>طیف دامنه با پنجره Hann</td><td>بررسی فرکانس غالب</td></tr>
+      <tr><td><code>detected_peaks.csv</code></td><td>زمان و مقدار قله‌های شناسایی‌شده</td><td>بازبینی روش قله</td></tr>
+      <tr><td><code>synthetic_acceleration.csv</code></td><td>داده مصنوعی تولیدشده (فقط دمو)</td><td>تکرار تحلیل</td></tr>
+      <tr><td><code>dataset_metadata.json</code></td><td>پارامترهای تولید داده (فقط دمو)</td><td>مستندسازی منبع</td></tr>
+      <tr><td><code>input.csv</code></td><td>کپی فایل بارگذاری‌شده (فقط وب)</td><td>حفظ ورودی اصلی</td></tr>
+    </tbody>
+  </table>
+
+  <h3>نمودارهای خروجی</h3>
+  <p>
+    دو نمودار زیر از اجرای دموی <code>demo_damped</code> با داده
+    <strong>مصنوعی</strong> تولید شده‌اند. هدفشان نشان دادن شکل خروجی و
+    نحوه خواندن آن است، نه ارائه نتیجه آزمایشگاهی.
+  </p>
+
+  <figure>
+    <img src="images/demo_acceleration.png" alt="نمودار شتاب بر حسب زمان برای داده مصنوعی">
+    <figcaption>
+      <span class="fig-label">تصویر ۳.</span>
+      نمودار شتاب بر حسب زمان برای داده مصنوعی میرا. قله‌های شناسایی‌شده
+      و برازش سینوسی میرا روی نمودار مشخص‌اند. عبارت
+      <span class="en">SYNTHETIC DATA</span> روی خود نمودار چاپ شده است.
+    </figcaption>
+  </figure>
+
+  <h4>این نمودار را چطور بخوانیم؟</h4>
+  <ul>
+    <li><strong>محور افقی:</strong> زمان بر حسب ثانیه؛ فاصله نمونه‌ها باید یکنواخت باشد.</li>
+    <li><strong>محور عمودی:</strong> شتاب بر حسب <code>m/s²</code>؛ صفر محور، میانگین یا مقدار مرجع است.</li>
+    <li><strong>نقطه‌های قرمز:</strong> قله‌های شناسایی‌شده؛ قله اشتباه یا گم‌شده، دوره تخمینی را هم خراب می‌کند.</li>
+    <li><strong>خط‌چین نارنجی:</strong> برازش سینوسی میرا؛ اگر از داده فاصله بگیرد، مدل یا کیفیت داده مناسب نیست.</li>
+    <li><strong>کاهش دامنه:</strong> نشانه میرایی؛ اگر خیلی سریع است، نصب، اصطکاک یا نوسان جانبی را بررسی کن.</li>
+  </ul>
+
+  <h4>قبل از اعتماد به نمودار</h4>
+  <ul class="checklist">
+    <li>تعداد قله‌ها با مدت ثبت و فرکانس تقریبی سازگار است.</li>
+    <li>فاصله قله‌ها یکنواخت است و شکاف یا jitter آشکار ندارد.</li>
+    <li>برازش از قله‌ها عبور می‌کند و رانش سیستماتیک ندارد.</li>
+    <li>دامنه در انتها به نویز می‌رسد، نه به قطع ناگهانی یا صفر مصنوعی.</li>
+  </ul>
+
+  <figure>
+    <img src="images/demo_spectrum.png" alt="طیف دامنه داده مصنوعی">
+    <figcaption>
+      <span class="fig-label">تصویر ۴.</span>
+      طیف دامنه همان داده مصنوعی با پنجره Hann. پیک اصلی نزدیک فرکانس
+      نوسان است؛ وجود پیک‌های دیگر می‌تواند ناشی از نویز، پنجره‌گذاری یا
+      هارمونیک‌ها باشد و باید بررسی شود.
+    </figcaption>
+  </figure>
+
+  <h3>سه عدد مهم</h3>
+  <ul>
+    <li><strong>دوره و فرکانس:</strong> روش اصلی، میانه فاصله قله‌هاست. FFT و برازش، cross-check هستند.</li>
+    <li><strong>میرایی beta:</strong> فقط اگر از نظر آماری معنی‌دار باشد گزارش می‌شود؛ در غیر این صورت «معنی‌دار نیست».</li>
+    <li><strong>ثابت فنر k:</strong> فقط اگر جرم داده باشی محاسبه می‌شود.</li>
+  </ul>
+
+  <div class="callout warn">
+    <span class="callout-title">عدد بدون عدم‌قطعیت، عدد کامل نیست</span>
+    هر کمیت باید همراه با عدم‌قطعیت، روش و فرضیاتش خوانده شود. عدم‌قطعیت
+    آماری، خطای کالیبراسیون، نصب یا مدل را پوشش نمی‌دهد.
+  </div>
+</section>
+
+<!-- ================= 5 ================= -->
+<section class="section">
+  <h2><span class="num">۵</span>نقشه راه: چه کاری، به چه ترتیبی؟</h2>
+  <p class="lead">
+    ترتیب پیشنهادی بر اساس ریسک و وابستگی‌هاست. قبل از خرید سخت‌افزار،
+    باید داده مرجع و نیازمندی‌ها مشخص باشند.
+  </p>
+
+  <div class="flow">
+    <div class="flow-box">۱. تصمیم هدف<br><span class="small">دمو یا دستگاه واقعی</span></div>
+    <div class="flow-arrow">←</div>
+    <div class="flow-box">۲. آزمایش دستی<br><span class="small">داده مرجع</span></div>
+    <div class="flow-arrow">←</div>
+    <div class="flow-box">۳. نیازمندی سخت‌افزار<br><span class="small">range، fs، نویز</span></div>
+    <div class="flow-arrow">←</div>
+    <div class="flow-box">۴. انتخاب قطعات<br><span class="small">سنسور + ESP32</span></div>
+  </div>
+  <div class="flow">
+    <div class="flow-box">۵. مونتاژ مکانیکی<br><span class="small">نصب و ایمنی</span></div>
+    <div class="flow-arrow">←</div>
+    <div class="flow-box">۶. فریم‌ور<br><span class="small">نمونه‌برداری ثابت</span></div>
+    <div class="flow-arrow">←</div>
+    <div class="flow-box">۷. کالیبراسیون<br><span class="small">مرجع و تکرارپذیری</span></div>
+    <div class="flow-arrow">←</div>
+    <div class="flow-box">۸. اتصال به نرم‌افزار<br><span class="small">CSV و گزارش</span></div>
+  </div>
+
+  <table class="keep">
+    <thead>
+      <tr><th>مرحله</th><th>خروجی</th><th>شرط شروع</th></tr>
+    </thead>
+    <tbody>
+      <tr><td>آزمایش دستی</td><td>چند رکورد واقعی + دفتر آزمایش</td><td>دسترسی به فنر، جرم و پایه</td></tr>
+      <tr><td>نیازمندی سخت‌افزار</td><td>سند range/bandwidth/fs/نویز</td><td>داده مرجع و هدف مشخص</td></tr>
+      <tr><td>انتخاب قطعات</td><td>BOM تأییدشده</td><td>بررسی دیتاشیت و بودجه</td></tr>
+      <tr><td>ساخت نمونه</td><td>دستگاه اولیه + فریم‌ور</td><td>تأیید خرید و ایمنی</td></tr>
+      <tr><td>اعتبارسنجی</td><td>گزارش مقایسه با مرجع</td><td>داده مرجع و پروتکل تست</td></tr>
+    </tbody>
+  </table>
+
+  <div class="callout info">
+    <span class="callout-title">قاعده طلایی</span>
+    اگر هنوز نمی‌توانی دوره تناوب را با کرنومتر اندازه بگیری، ساختن دستگاه
+    حسگر اولویت ندارد. اول یک اندازه‌گیری دستی قابل تکرار بساز؛ بعد
+    سنسور را با همان مرجع مقایسه کن.
+  </div>
+</section>
+
+<!-- ================= 6 ================= -->
+<section class="section">
+  <h2><span class="num">۶</span>آزمایشگاه: آماده‌سازی و اجرای آزمایش</h2>
+  <p class="lead">
+    هدف این مرحله ساختن یک <strong>داده مرجع واقعی</strong> با تجهیزات ساده است:
+    فنر، جرم معلوم، پایه، خط‌کش و کرنومتر. این داده بعداً معیار مقایسه
+    سنسور و دستگاه ساخته‌شده خواهد بود.
+  </p>
+
+  <h3>۶.۱ خروجی این مرحله</h3>
+  <ul>
+    <li>حداقل سه جرم مختلف و برای هر جرم حداقل سه تکرار اندازه‌گیری دوره.</li>
+    <li>کشیدگی استاتیک برای تخمین مستقل ثابت فنر.</li>
+    <li>دفتر آزمایش با شرایط، تاریخ، ابزار و عدم‌قطعیت‌ها.</li>
+    <li>در صورت امکان، یک فایل CSV شتاب از گوشی یا سنسور برای مقایسه.</li>
+    <li>یک نتیجه مکتوب: <code>T</code>، <code>f</code>، <code>k</code> و عدم‌قطعیت هرکدام.</li>
+  </ul>
+
+  <h3>۶.۲ تجهیزات آزمایشگاه</h3>
+  <table class="compact">
+    <thead>
+      <tr><th>تجهیز</th><th>نقش</th><th>نکته انتخاب/استفاده</th></tr>
+    </thead>
+    <tbody>
+      <tr><td>پایه و گیره محکم</td><td>نگه‌داشتن فنر در ارتفاع ثابت</td><td>پایه نباید در حین نوسان تکان بخورد یا صدا بدهد.</td></tr>
+      <tr><td>فنر مارپیچ</td><td>نیروی بازگردان</td><td>محدوده الاستیک مشخص؛ فنر خم‌شده یا زنگ‌زده استفاده نشود.</td></tr>
+      <tr><td>مجموعه وزنه</td><td>جرم معلوم</td><td>مثلاً ۵۰ تا ۵۰۰ گرم؛ هر وزنه را با ترازو وزن کن.</td></tr>
+      <tr><td>ترازوی دیجیتال</td><td>اندازه‌گیری جرم</td><td>دقت حداقل ۰.۱ گرم؛ قبل از استفاده صفر شود.</td></tr>
+      <tr><td>خط‌کش یا کولیس</td><td>اندازه‌گیری کشیدگی</td><td>میلی‌متری؛ برای دقت بیشتر، کولیس.</td></tr>
+      <tr><td>کرنومتر یا گوشی</td><td>اندازه‌گیری زمان</td><td>گوشی با slow-motion ۱۲۰ یا ۲۴۰ فریم بر ثانیه مفید است.</td></tr>
+      <tr><td>دفتر آزمایش</td><td>ثبت داده و شرایط</td><td>کاغذی یا فایل؛ تاریخ و شرایط محیط را ثبت کن.</td></tr>
+      <tr><td>سپر ایمنی</td><td>جلوگیری از پرتاب جرم</td><td>پلی‌کربنات شفاف یا جعبه پلاستیکی مقاوم.</td></tr>
+      <tr><td>عینک ایمنی</td><td>محافظت چشم</td><td>هنگام کشیدن فنر و نوسان با دامنه بزرگ.</td></tr>
+      <tr><td>تراز (اختیاری)</td><td>بررسی عمودی بودن پایه</td><td>کاهش نوسان جانبی و خطای دوره.</td></tr>
+    </tbody>
+  </table>
+
+  <h3>۶.۳ چک‌لیست قبل از شروع</h3>
+  <ul class="checklist">
+    <li>فنر سالم است و در محدوده الاستیک کار می‌کند.</li>
+    <li>گیره محکم بسته شده و پایه در حین نوسان تکان نمی‌خورد.</li>
+    <li>همه وزنه‌ها با ترازو وزن شده و جرمشان ثبت شده است.</li>
+    <li>مسیر نوسان عمودی است و جرم به پایه یا میز برخورد نمی‌کند.</li>
+    <li>سپر ایمنی نصب شده و مسیر سقوط جرم محدود است.</li>
+    <li>عینک ایمنی آماده است.</li>
+    <li>دفتر آزمایش و ابزار ثبت آماده است.</li>
+    <li>اگر با گوشی فیلم می‌گیری، حافظه و باتری کافی است.</li>
+    <li>جرم کل شامل سنسور، براکت و کابل (اگر نصب شده) محاسبه شده است.</li>
+    <li>شرایط محیط (دما، رطوبت، لرزش ساختمان) یادداشت شده است.</li>
+  </ul>
+
+  <h3>۶.۳.۱ ثبت شرایط و شناسنامه آزمایش</h3>
+  <p>
+    قبل از اولین اندازه‌گیری، این موارد را در دفتر آزمایش بنویس تا بعداً
+    بتوانی نتیجه را با همان شرایط تکرار کنی:
+  </p>
+  <ul>
+    <li>تاریخ، ساعت و نام آزمایشگر.</li>
+    <li>دما و رطوبت تقریبی محیط؛ لرزش یا صدای غیرعادی ساختمان.</li>
+    <li>شناسه فنر، جرم‌ها، پایه، کرنومتر/گوشی و تنظیمات دوربین.</li>
+    <li>دامنه اولیه، تعداد نوسان شمارش‌شده و روش رها کردن جرم.</li>
+    <li>هر تغییر در چیدمان، اتصال یا ابزار در طول آزمایش.</li>
+  </ul>
+  <div class="callout info">
+    <span class="callout-title">یک دفتر، یک شناسه</span>
+    برای هر سری اندازه‌گیری یک شناسه بگذار (مثلاً <span class="en">M1-S1</span>)
+    و همان شناسه را روی فایل CSV و دفتر بنویس. این کار مقایسه بعدی را ساده می‌کند.
+  </div>
+
+  <h3>۶.۴ چیدمان آزمایش</h3>
+  <figure>
+    <img src="images/lab_setup.svg" alt="شماتیک چیدمان اندازه‌گیری دستی">
+    <figcaption>
+      <span class="fig-label">تصویر ۵.</span>
+      چیدمان پیشنهادی اندازه‌گیری دستی: پایه و گیره، فنر، جرم معلوم،
+      خط‌کش برای کشیدگی استاتیک، گوشی برای فیلم slow-motion و دفتر
+      برای ثبت تعداد نوسان و زمان کل. این تصویر شماتیک است، نه عکس دستگاه واقعی.
+    </figcaption>
+  </figure>
+  <p>
+    فنر را از گیره آویزان کن، جرم را به انتهای آزاد فنر ببند و مطمئن شو
+    که جرم فقط در راستای عمودی نوسان می‌کند. خط‌کش را کنار جرم ثابت کن
+    تا کشیدگی را نسبت به یک مرجع ثابت بخوانی. اگر خط‌کش را با دست
+    نگه می‌داری، آن را به پایه ببند تا در حین اندازه‌گیری تکان نخورد.
+  </p>
+
+  <h3>۶.۵ اندازه‌گیری استاتیک: تخمین k از کشیدگی</h3>
+  <p>
+    در حالت تعادل، نیروی فنر با وزن جرم برابر است. اگر کشیدگی فنر را
+    نسبت به طول آزاد اندازه بگیریم، ثابت فنر از رابطه زیر به دست می‌آید:
+  </p>
+  <div class="formula">
+    k = m g / x
+    <span class="fa">m جرم (kg)، g شتاب گرانش (m/s²)، x کشیدگی (m)</span>
+  </div>
+  <ol>
+    <li>فنر را بدون جرم آویزان کن و طول آزاد <code>L0</code> را ثبت کن.</li>
+    <li>یک جرم معلوم را آرام آویزان کن و صبر کن تا کاملاً ساکن شود.</li>
+    <li>طول <code>L</code> را اندازه بگیر و <code>x = L − L0</code> را حساب کن.</li>
+    <li>برای حداقل سه جرم مختلف تکرار کن.</li>
+    <li>اگر رابطه خطی بود، شیب نمودار <code>m</code> بر حسب <code>x</code> برابر <code>k/g</code> است؛ پس <code>k = slope × g</code>.</li>
+  </ol>
+  <table>
+    <thead>
+      <tr><th>جرم m (kg)</th><th>کشیدگی x (m)</th><th>k = mg/x (N/m)</th></tr>
+    </thead>
+    <tbody>
+      <tr><td>0.100</td><td>0.125</td><td>7.85</td></tr>
+      <tr><td>0.200</td><td>0.250</td><td>7.85</td></tr>
+      <tr><td>0.300</td><td>0.375</td><td>7.85</td></tr>
+    </tbody>
+  </table>
+  <p class="small muted">
+    این جدول یک <strong>مثال محاسباتی</strong> است، نه داده واقعی. اعداد
+    واقعی خودت را با ترازو و خط‌کش ثبت کن؛ اگر فنر خطی نباشد، k برای
+    جرم‌های مختلف یکسان نخواهد بود.
+  </p>
+
+  <div class="callout info">
+    <span class="callout-title">اصلاح جرم فنر (اختیاری)</span>
+    اگر جرم فنر در مقایسه با جرم وزنه قابل چشم‌پوشی نیست، جرم مؤثر
+    تقریباً <code>m + m_spring/3</code> است. برای یک فنر سبک و وزنه‌های
+    چند صد گرمی، این تصحیح معمولاً کوچک است؛ ولی باید در دفتر آزمایش
+    ذکر شود.
+  </div>
+
+  <h3>۶.۶ اندازه‌گیری دینامیک: دوره تناوب</h3>
+  <ol>
+    <li>جرم را کمی پایین بکش؛ دامنه را کوچک نگه دار (مثلاً ۲ تا ۵ سانتی‌متر یا کمتر از ۱۰٪ طول فنر).</li>
+    <li>جرم را از حالت سکون و بدون سرعت اولیه رها کن؛ نوسان باید عمودی باشد.</li>
+    <li>زمان <code>N = 10</code> نوسان کامل را اندازه بگیر. یک نوسان کامل یعنی از نقطه رها شدن تا بازگشت به همان نقطه در همان جهت.</li>
+    <li>برای هر جرم حداقل سه بار تکرار کن.</li>
+    <li>دوره را از <code>T = t/N</code> حساب کن.</li>
+    <li>اگر دامنه به‌سرعت کم می‌شود، دامنه ابتدا و انتها را هم ثبت کن تا میرایی تقریبی به دست آید.</li>
+  </ol>
+  <div class="formula">
+    T = t / N &nbsp;&nbsp;&nbsp; f = 1 / T &nbsp;&nbsp;&nbsp; k = 4π² m / T²
+    <span class="fa">t زمان کل N نوسان، T دوره، f فرکانس، k ثابت فنر</span>
+  </div>
+  <p>
+    اگر با گوشی فیلم می‌گیری، فیلم را با نرخ فریم بالا (slow-motion) بگیر
+    و زمان را از روی فریم‌ها بخوان. این کار خطای واکنش انسانی را کم می‌کند.
+    برای مقایسه با نرم‌افزار، همان جرم، همان فنر و همان دامنه را استفاده کن.
+  </p>
+
+  <h3>۶.۷ ثبت داده و محاسبه عدم‌قطعیت</h3>
+  <table>
+    <thead>
+      <tr><th>کمیت</th><th>نماد</th><th>واحد</th><th>ابزار</th><th>نکته ثبت</th></tr>
+    </thead>
+    <tbody>
+      <tr><td>جرم</td><td>m</td><td>kg</td><td>ترازو</td><td>عدم‌قطعیت ترازو را یادداشت کن.</td></tr>
+      <tr><td>تعداد نوسان</td><td>N</td><td>—</td><td>شمارش</td><td>۱۰ تا ۲۰ نوسان کامل.</td></tr>
+      <tr><td>زمان کل</td><td>t</td><td>s</td><td>کرنومتر/گوشی</td><td>حداقل سه تکرار.</td></tr>
+      <tr><td>دوره</td><td>T = t/N</td><td>s</td><td>محاسبه</td><td>میانگین تکرارها.</td></tr>
+      <tr><td>فرکانس</td><td>f = 1/T</td><td>Hz</td><td>محاسبه</td><td>—</td></tr>
+      <tr><td>کشیدگی استاتیک</td><td>x</td><td>m</td><td>خط‌کش</td><td>نسبت به طول آزاد.</td></tr>
+      <tr><td>ثابت فنر</td><td>k</td><td>N/m</td><td>محاسبه</td><td><code>4π²m/T²</code> یا <code>mg/x</code>.</td></tr>
+    </tbody>
+  </table>
+
+  <p>برای ترکیب عدم‌قطعیت‌ها از این روابط استفاده کن:</p>
+  <div class="formula">
+    u_T = u_t / N &nbsp;&nbsp;&nbsp; u_f = u_T / T²
+    <br>
+    u_k / k = √[ (u_m/m)² + (2 u_T/T)² ]
+    <span class="fa">u_t عدم‌قطعیت زمان کل، u_m عدم‌قطعیت جرم</span>
+  </div>
+  <p>
+    اگر چند تکرار داری، انحراف معیار میانگین را به‌عنوان عدم‌قطعیت نوع A
+    حساب کن و آن را با عدم‌قطعیت نوع B (مثل واکنش انسانی یا دقت کرنومتر)
+    به‌صورت جذر مجموع مربعات ترکیب کن.
+  </p>
+
+  <h4>مثال محاسباتی کامل (نه داده واقعی)</h4>
+  <table>
+    <thead>
+      <tr><th>کمیت</th><th>مقدار</th><th>توضیح</th></tr>
+    </thead>
+    <tbody>
+      <tr><td>m</td><td>0.200 ± 0.001 kg</td><td>وزنه ۲۰۰ گرمی</td></tr>
+      <tr><td>N</td><td>10</td><td>ده نوسان کامل</td></tr>
+      <tr><td>t</td><td>10.05 ± 0.05 s</td><td>زمان کل</td></tr>
+      <tr><td>T</td><td>1.005 s</td><td><code>t/N</code></td></tr>
+      <tr><td>f</td><td>0.995 Hz</td><td><code>1/T</code></td></tr>
+      <tr><td>k</td><td>7.82 N/m</td><td><code>4π²m/T²</code></td></tr>
+      <tr><td>u_k</td><td>0.09 N/m</td><td>ترکیب عدم‌قطعیت جرم و زمان</td></tr>
+    </tbody>
+  </table>
+  <div class="callout warn">
+    <span class="callout-title">این اعداد مثال هستند</span>
+    هیچ‌کدام از اعداد بالا از آزمایش واقعی نیامده‌اند. آن‌ها فقط برای
+    نشان دادن مسیر محاسبه و قالب گزارش هستند. نتیجه واقعی خودت را با
+    داده‌های اندازه‌گیری‌شده جایگزین کن.
+  </div>
+
+  <h3>۶.۸ از دفتر آزمایش به نرم‌افزار</h3>
+  <p>
+    نرم‌افزار فعلی <strong>جدول دوره‌ها را نمی‌خواند</strong>؛ ورودی آن یک
+    سری زمانی شتاب با ستون‌های <code>time_s</code> و
+    <code>acceleration_m_s2</code> است. برای همین دو مسیر داری:
+  </p>
+  <ol>
+    <li><strong>مسیر دستی:</strong> T، f و k را با ماشین‌حساب یا اکسل از داده‌های کرنومتر حساب کن. از نرم‌افزار فقط برای آشنایی با دمو و دیدن قالب خروجی استفاده کن.</li>
+    <li><strong>مسیر شتاب:</strong> اگر گوشی یا سنسوری داری که شتاب را ثبت می‌کند، خروجی را به CSV تبدیل کن و در سایت بارگذاری کن. این مسیر برای مقایسه مستقیم با دستگاه ساخته‌شده است.</li>
+  </ol>
+  <p>
+    اگر از اپلیکیشن شتاب‌سنج گوشی استفاده می‌کنی، قبل از تحلیل این موارد
+    را بررسی کن: واحد خروجی (<code>g</code> یا <code>m/s²</code>)، نرخ
+    نمونه‌برداری، فیلتر داخلی اپ، محور مورد استفاده و وجود شکاف در داده.
+    تبدیل واحد: <code>a[m/s²] = a[g] × 9.80665</code>.
+  </p>
+  <div class="callout info">
+    <span class="callout-title">شرط مقایسه منصفانه</span>
+    برای مقایسه سنسور با مرجع، جرم، فنر، دامنه و شرایط نصب باید یکسان
+    باشند. مقایسه دوره‌ای که با دامنه بزرگ گرفته شده با دوره‌ای که با
+    دامنه کوچک گرفته شده، معتبر نیست.
+  </div>
+
+  <h3>۶.۹ خطاهای رایج و رفع آن‌ها</h3>
+  <table class="compact">
+    <thead>
+      <tr><th>علامت</th><th>علت احتمالی</th><th>اقدام</th></tr>
+    </thead>
+    <tbody>
+      <tr><td>دوره نصف یا دو برابر مقدار انتظار</td><td>شمارش نیم‌نوسان به‌جای نوسان کامل</td><td>از نقطه رها شدن تا بازگشت به همان نقطه در همان جهت بشمار.</td></tr>
+      <tr><td>نوسان گهواره‌ای یا جانبی</td><td>ناهم‌محوری فنر و جرم، گیره شل</td><td>پایه را تراز کن، اتصال فنر را وسط جرم بگذار، گیره را محکم کن.</td></tr>
+      <tr><td>کاهش سریع دامنه</td><td>میرایی هوا، اصطکاک گیره، نوسان جانبی</td><td>دامنه کوچک‌تر، اتصال محکم‌تر، مسیر عمودی‌تر.</td></tr>
+      <tr><td>k برای جرم‌های مختلف یکسان نیست</td><td>فنر غیرخطی یا خارج از محدوده الاستیک</td><td>دامنه و جرم را کم کن؛ محدوده خطی فنر را پیدا کن.</td></tr>
+      <tr><td>پراکندگی زیاد زمان‌ها</td><td>واکنش انسانی، لرزش میز، شمارش اشتباه</td><td>۱۰ نوسان یا بیشتر، سه تکرار، فیلم slow-motion.</td></tr>
+      <tr><td>فرکانس نرم‌افزار با انتظار فرق دارد</td><td>واحد اشتباه، فیلتر گوشی، محور اشتباه</td><td>واحد و محور را چک کن؛ داده خام و نرخ نمونه‌برداری را ثبت کن.</td></tr>
+      <tr><td>جرم کل اشتباه</td><td>فراموش کردن جرم سنسور، براکت یا کابل</td><td>کل جرم متحرک را با ترازو وزن کن و در محاسبه بگذار.</td></tr>
+    </tbody>
+  </table>
+
+  <h3>۶.۱۰ ایمنی آزمایشگاه</h3>
+  <div class="callout danger">
+    <span class="callout-title">قبل از کشیدن فنر</span>
+    فنر کشیده انرژی ذخیره می‌کند و در صورت آزاد شدن می‌تواند به چشم یا
+    صورت آسیب بزند. عینک ایمنی بزن، مسیر سقوط جرم را با سپر محدود کن،
+    فنر را بیش از محدوده الاستیک نکش و با جرم‌های سنگین یا فنرهای سخت
+    بدون نظارت کار نکن.
+  </div>
+
+  <h3>۶.۱۱ جمع‌بندی: داده مرجع چه شکلی است؟</h3>
+  <p>قبل از رفتن به بخش سخت‌افزار، مطمئن شو این خروجی‌ها را داری:</p>
+  <ul class="checklist">
+    <li>برای حداقل سه جرم، سه تکرار اندازه‌گیری دوره ثبت شده است.</li>
+    <li>میانگین و پراکندگی <code>T</code> برای هر جرم محاسبه شده است.</li>
+    <li><code>k</code> از <code>4π²m/T²</code> و در صورت امکان از <code>mg/x</code> به دست آمده است.</li>
+    <li>عدم‌قطعیت جرم، زمان و <code>k</code> گزارش شده است.</li>
+    <li>شرایط محیط و شناسه ابزارها در دفتر ثبت شده است.</li>
+    <li>یک فایل CSV شتاب (در صورت وجود گوشی/سنسور) برای مقایسه ذخیره شده است.</li>
+  </ul>
+  <div class="callout success">
+    <span class="callout-title">اگر این‌ها را داری</span>
+    می‌توانی وارد بخش نیازمندی سخت‌افزار شوی. اگر نداری، اول همین بخش را
+    کامل کن؛ خرید سنسور جای داده مرجع را نمی‌گیرد.
+  </div>
+</section>
+
+<!-- ================= 7 ================= -->
+<section class="section">
+  <h2><span class="num">۷</span>نیازمندی‌های سخت‌افزار</h2>
+  <p class="lead">
+    قبل از انتخاب سنسور، باید بدانی چه چیزی را با چه دقتی می‌خواهی اندازه بگیری.
+    این مرحله از خرید قطعه مهم‌تر است.
+  </p>
+
+  <h3>۷.۱ پارامترهایی که باید مشخص شوند</h3>
+  <table>
+    <thead>
+      <tr><th>پارامتر</th><th>سؤال کلیدی</th><th>راهنمای اولیه</th></tr>
+    </thead>
+    <tbody>
+      <tr><td>بازه شتاب</td><td>بیشترین شتاب مورد انتظار چقدر است؟</td><td>باید از بیشینه مورد انتظار با حاشیه اطمینان بزرگ‌تر باشد.</td></tr>
+      <tr><td>پهنای باند</td><td>بیشترین فرکانس مورد نظر چقدر است؟</td><td>باید از فرکانس نوسان بالاتر باشد.</td></tr>
+      <tr><td>نرخ نمونه‌برداری</td><td>چند نمونه در ثانیه لازم است؟</td><td>قاعده سرانگشتی: <code>fs ≥ 10 × f_max</code>.</td></tr>
+      <tr><td>نویز/تفکیک‌پذیری</td><td>کوچک‌ترین تغییر شتاب که مهم است؟</td><td>از دیتاشیت سنسور و آزمون نویز تعیین شود.</td></tr>
+      <tr><td>رابط</td><td>I2C، SPI یا آنالوگ؟</td><td>برای نمونه اولیه، I2C/SPI دیجیتال ساده‌تر است.</td></tr>
+      <tr><td>تغذیه</td><td>۳.۳ ولت یا ۵ ولت؟</td><td>با برد میکروکنترلر هماهنگ شود.</td></tr>
+      <tr><td>نصب</td><td>سنسور کجا و با چه جهتی نصب می‌شود؟</td><td>محور حساس باید در جهت حرکت جرم باشد.</td></tr>
+      <tr><td>محیط</td><td>دما، رطوبت، ارتعاش پایه؟</td><td>در دیتاشیت و طراحی مکانیکی لحاظ شود.</td></tr>
+    </tbody>
+  </table>
+
+  <h3>۷.۲ برگه نیازمندی پروژه</h3>
+  <p>این جدول را قبل از خرید پر کن. ستون «مقدار هدف» فعلاً خالی است.</p>
+  <table class="compact">
+    <thead>
+      <tr><th>پارامتر</th><th>نماد</th><th>مقدار هدف</th><th>چطور تعیین می‌شود؟</th></tr>
+    </thead>
+    <tbody>
+      <tr><td>بیشترین فرکانس نوسان</td><td>f_max</td><td>……</td><td>از جرم و فنر مورد نظر یا آزمایش دستی.</td></tr>
+      <tr><td>بیشترین شتاب</td><td>a_max</td><td>……</td><td><code>A × (2πf)²</code> برای بدترین حالت.</td></tr>
+      <tr><td>نرخ نمونه‌برداری</td><td>fs</td><td>……</td><td>حداقل ۱۰ برابر f_max.</td></tr>
+      <tr><td>بازه سنسور</td><td>range</td><td>……</td><td>بزرگ‌تر از a_max با حاشیه اطمینان.</td></tr>
+      <tr><td>نویز مجاز</td><td>u_noise</td><td>……</td><td>کوچک‌تر از کوچک‌ترین تغییر مهم شتاب.</td></tr>
+      <tr><td>رابط</td><td>bus</td><td>……</td><td>I2C یا SPI، بر اساس برد و سنسور.</td></tr>
+      <tr><td>تغذیه</td><td>V</td><td>……</td><td>۳.۳ ولت یا ۵ ولت، هماهنگ با برد.</td></tr>
+      <tr><td>دمای کار</td><td>T_env</td><td>……</td><td>دمای آزمایشگاه و تغییرات آن.</td></tr>
+    </tbody>
+  </table>
+
+  <h3>۷.۳ محاسبه اولیه شتاب</h3>
+  <p>
+    برای نوسان هارمونیک با دامنه جابه‌جایی <code>A</code> و فرکانس زاویه‌ای
+    <code>ω = 2πf</code>، بیشینه شتاب تقریباً برابر است با:
+  </p>
+  <div class="formula">
+    a_max ≈ A × ω² = A × (2πf)²
+    <span class="fa">A دامنه جابه‌جایی (m)، f فرکانس (Hz)</span>
+  </div>
+  <p>
+    این عدد را برای بدترین حالت (بیشترین دامنه و فرکانس) حساب کن و بازه
+    سنسور را با حاشیه اطمینان انتخاب کن. برای میرایی و هارمونیک‌های بالا
+    هم حاشیه بگذار.
+  </p>
+
+  <div class="callout info">
+    <span class="callout-title">مثال محاسباتی، نه ادعای دقت</span>
+    اگر <code>A = 0.02 m</code> و <code>f = 5 Hz</code> باشد،
+    <code>a_max ≈ 0.02 × (2π×5)² ≈ 19.7 m/s²</code> (حدود 2g).
+    این فقط یک مثال برای انتخاب بازه است؛ سنسور واقعی باید بر اساس
+    دیتاشیت و آزمون انتخاب شود.
+  </div>
+
+  <h3>۷.۴ معیار پذیرش اولیه</h3>
+  <p>
+    قبل از ساخت، بنویس چه چیزی را «موفق» می‌دانی. مثلاً: «اختلاف فرکانس
+    سنسور با مرجع دستی کمتر از ۲٪ یا در محدوده عدم‌قطعیت ترکیبی باشد.»
+    این معیار را بعد از دیدن داده عوض نکن.
+  </p>
+</section>
+
+<!-- ================= 8 ================= -->
+<section class="section">
+  <h2><span class="num">۸</span>انتخاب سنسور و میکروکنترلر</h2>
+  <p class="lead">
+    هیچ قطعه‌ای را بدون بررسی دیتاشیت و تأیید بودجه نخر. جدول زیر فقط
+    گزینه‌های رایج را برای شروع مقایسه نشان می‌دهد.
+  </p>
+
+  <h3>۸.۱ مقایسه سنسورهای رایج</h3>
+  <table class="compact">
+    <thead>
+      <tr><th>گزینه</th><th>نقاط قوت</th><th>محدودیت/نکته</th></tr>
+    </thead>
+    <tbody>
+      <tr><td><strong>MPU6050</strong></td><td>ارزان، رایج، شتاب‌سنج سه‌محوره + ژیروسکوپ، I2C، بازه ±2/4/8/16g</td><td>برای کار آموزشی خوب است؛ نویز، پهنای باند و کیفیت را با دیتاشیت و آزمون بسنج.</td></tr>
+      <tr><td><strong>ADXL345</strong></td><td>سه‌محوره، I2C/SPI، بازه‌های قابل تنظیم، نرخ خروجی بالا، کتابخانه‌های زیاد</td><td>تفکیک‌پذیری ۱۰ بیتی؛ بازه، نویز و نرخ خروجی را با نیاز مقایسه کن.</td></tr>
+      <tr><td><strong>ADXL355</strong></td><td>نویز پایین‌تر، مناسب کارهای دقیق‌تر</td><td>گران‌تر؛ برای نمونه اولیه شاید بیش از نیاز باشد.</td></tr>
+      <tr><td><strong>LIS3DH</strong></td><td>کم‌مصرف، کوچک، I2C/SPI</td><td>باید دقت و نویز آن با هدف تطبیق داده شود.</td></tr>
+    </tbody>
+  </table>
+
+  <h3>۸.۲ چه چیزی در دیتاشیت بررسی شود؟</h3>
+  <ul class="checklist">
+    <li>بازه اندازه‌گیری (g) و امکان تغییر آن.</li>
+    <li>حساسیت (LSB/g) و تفکیک‌پذیری.</li>
+    <li>چگالی نویز (µg/√Hz) یا نویز RMS.</li>
+    <li>نرخ خروجی داده (ODR) و پهنای باند.</li>
+    <li>رابط (I2C/SPI) و ولتاژ منطق.</li>
+    <li>ولتاژ تغذیه و جریان مصرفی.</li>
+    <li>دمای کار و پایداری صفر (bias drift).</li>
+    <li>وجود self-test و روش کالیبراسیون.</li>
+    <li>نقشه پین و ابعاد مکانیکی.</li>
+    <li>مرجع رسمی و اصالت قطعه.</li>
+  </ul>
+
+  <h3>۸.۳ میکروکنترلر</h3>
+  <ul>
+    <li><strong>ESP32:</strong> گزینه مناسب برای نمونه اولیه؛ I2C/SPI، حافظه کافی، امکان ذخیره روی SD و ارسال داده.</li>
+    <li><strong>Arduino UNO/Nano:</strong> ساده‌تر، ولی برای نرخ نمونه‌برداری بالا و حجم داده زیاد محدودتر.</li>
+    <li>برای ثبت مطمئن، از تایمر سخت‌افزاری و timestamp استفاده کن؛ به زمان‌بندی حلقه نرم‌افزاری اعتماد نکن.</li>
+  </ul>
+
+  <div class="callout success">
+    <span class="callout-title">پیشنهاد شروع</span>
+    برای نمونه اولیه آموزشی، <strong>ESP32 + MPU6050</strong> یا
+    <strong>ESP32 + ADXL345</strong> نقطه شروع معقولی است. اگر نرخ
+    نمونه‌برداری بالا یا رابط SPI می‌خواهی، ADXL345 را جدی‌تر بررسی کن.
+    انتخاب نهایی فقط بعد از پر کردن برگه نیازمندی و تأیید بودجه انجام شود.
+  </div>
+
+  <div class="callout warn">
+    <span class="callout-title">قبل از خرید، این‌ها را بررسی کن</span>
+    <ul style="margin-bottom:0">
+      <li>بازه و دقت سنسور با نیاز تطبیق دارد؟</li>
+      <li>نرخ خروجی و پهنای باند کافی است؟</li>
+      <li>رابط (I2C/SPI) با برد سازگار است؟</li>
+      <li>کتابخانه/درایور قابل اعتماد وجود دارد؟</li>
+      <li>قطعه اصل است و دیتاشیت رسمی دارد؟</li>
+      <li>بودجه و تأیید خرید گرفته شده است؟</li>
+    </ul>
+  </div>
+</section>
+
+<!-- ================= 9 ================= -->
+<section class="section">
+  <h2><span class="num">۹</span>قطعات، ابزار و بودجه</h2>
+  <p class="lead">
+    این بخش فهرست کامل قطعات نمونه اولیه است. ستون «نکته بررسی» را قبل از
+    خرید پر کن. هیچ قیمتی در این سند فرض نشده و هیچ خریدی بدون تأیید انجام نمی‌شود.
+  </p>
+
+  <h3>۹.۱ فهرست قطعات (BOM)</h3>
+  <table class="compact">
+    <thead>
+      <tr><th>#</th><th>قطعه</th><th>تعداد</th><th>نقش در دستگاه</th><th>مشخصات نمونه</th><th>نکته بررسی</th></tr>
+    </thead>
+    <tbody>
+      <tr><td>۱</td><td>برد ESP32 DevKit</td><td>۱</td><td>کنترل نمونه‌برداری، timestamp و ذخیره</td><td>ESP32-WROOM-32، USB، ۳.۳ ولت منطق</td><td>نقشه پین برد را با دیتاشیت تطبیق بده.</td></tr>
+      <tr><td>۲</td><td>ماژول شتاب‌سنج</td><td>۱</td><td>اندازه‌گیری شتاب جرم</td><td>MPU6050 (GY-521) یا ADXL345</td><td>بازه، نویز، ODR و رابط را بررسی کن.</td></tr>
+      <tr><td>۳</td><td>ماژول microSD</td><td>۱</td><td>ذخیره داده روی کارت</td><td>SPI، ۳.۳ ولت</td><td>سطح ولتاژ و رگولاتور ماژول را چک کن.</td></tr>
+      <tr><td>۴</td><td>کارت microSD</td><td>۱</td><td>حافظه داده</td><td>۸ تا ۳۲ گیگابایت، Class 10، FAT32</td><td>کارت سالم و فرمت‌شده باشد.</td></tr>
+      <tr><td>۵</td><td>بردبرد</td><td>۱</td><td>اتصال موقت قطعات</td><td>۸۳۰ نقطه</td><td>برای نمونه اولیه؛ در نسخه نهایی لحیم/PCB بهتر است.</td></tr>
+      <tr><td>۶</td><td>سیم jumper</td><td>۲۰</td><td>سیم‌کشی سیگنال و تغذیه</td><td>نری-مادگی، کوتاه</td><td>سیم بلند نویز و افت ولتاژ می‌آورد.</td></tr>
+      <tr><td>۷</td><td>کابل USB</td><td>۱</td><td>برق و ارتباط سریال</td><td>داده‌دار (نه فقط شارژ)</td><td>کابل شارژ-only برای آپلود فریم‌ور کار نمی‌کند.</td></tr>
+      <tr><td>۸</td><td>پاوربانک/آداپتور USB</td><td>۱</td><td>تغذیه مستقل</td><td>۵ ولت پایدار</td><td>برای آزمایش بدون لپ‌تاپ.</td></tr>
+      <tr><td>۹</td><td>فنر مارپیچ</td><td>۱</td><td>نیروی بازگردان</td><td>محدوده الاستیک مشخص</td><td>k قابل اندازه‌گیری و خطی باشد.</td></tr>
+      <tr><td>۱۰</td><td>مجموعه وزنه</td><td>۱ مجموعه</td><td>جرم معلوم</td><td>۵۰ تا ۵۰۰ گرم</td><td>هر وزنه را با ترازو وزن کن.</td></tr>
+      <tr><td>۱۱</td><td>پایه و گیره</td><td>۱</td><td>نگه‌داشتن فنر</td><td>فلزی، محکم، کم‌لرزش</td><td>گیره باید بدون لغزش باشد.</td></tr>
+      <tr><td>۱۲</td><td>براکت نصب سنسور</td><td>۱</td><td>اتصال صلب سنسور به جرم</td><td>پلاستیک سخت یا آلومینیوم</td><td>فوم نرم و چسب انعطاف‌پذیر ارتعاش را تغییر می‌دهد.</td></tr>
+      <tr><td>۱۳</td><td>پیچ و مهره M3</td><td>۱ مجموعه</td><td>اتصال براکت و سنسور</td><td>M3، طول مناسب</td><td>پیچ بلند اضافه داخل جرم نباشد.</td></tr>
+      <tr><td>۱۴</td><td>بست کابل</td><td>۱۰</td><td>کاهش کشش کابل</td><td>کوچک، قابل تنظیم</td><td>کابل نباید وزن جرم را تحمل کند.</td></tr>
+      <tr><td>۱۵</td><td>سپر ایمنی</td><td>۱</td><td>جلوگیری از پرتاب جرم</td><td>پلی‌کربنات شفاف یا جعبه مقاوم</td><td>مسیر سقوط و نوسان را بپوشاند.</td></tr>
+      <tr><td>۱۶</td><td>عینک ایمنی</td><td>۱</td><td>محافظت چشم</td><td>استاندارد ایمنی</td><td>هنگام کار با فنر اجباری است.</td></tr>
+      <tr><td>۱۷</td><td>ترازوی دیجیتال</td><td>۱</td><td>اندازه‌گیری جرم</td><td>دقت ۰.۱ گرم</td><td>ظرفیت کافی برای کل جرم.</td></tr>
+      <tr><td>۱۸</td><td>خط‌کش/کولیس</td><td>۱</td><td>اندازه‌گیری کشیدگی</td><td>میلی‌متری</td><td>کولیس دقت بیشتری دارد.</td></tr>
+      <tr><td>۱۹</td><td>کرنومتر/گوشی</td><td>۱</td><td>زمان‌گیری دستی</td><td>slow-motion ۱۲۰/۲۴۰ fps</td><td>نرخ فریم و فیلتر اپ را ثبت کن.</td></tr>
+      <tr><td>۲۰</td><td>دفتر آزمایش</td><td>۱</td><td>ثبت داده و شرایط</td><td>کاغذی یا دیجیتال</td><td>تاریخ، ابزار و عدم‌قطعیت را بنویس.</td></tr>
+    </tbody>
+  </table>
+
+  <h3>۹.۲ قطعات اختیاری</h3>
+  <table class="compact">
+    <thead>
+      <tr><th>قطعه</th><th>تعداد</th><th>کاربرد</th><th>چه زمانی لازم است؟</th></tr>
+    </thead>
+    <tbody>
+      <tr><td>مبدل سطح منطقی ۳.۳/۵ ولت</td><td>۱</td><td>حفاظت ورودی‌های ESP32</td><td>اگر ماژول سنسور یا SD فقط ۵ ولت منطق دارد.</td></tr>
+      <tr><td>مقاومت ۴.۷ کیلواهم</td><td>۲</td><td>pull-up خطوط I2C</td><td>اگر ماژول سنسور pull-up داخلی ندارد.</td></tr>
+      <tr><td>خازن ۱۰۰ میکروفاراد</td><td>۱</td><td>پایداری تغذیه</td><td>اگر نویز تغذیه یا ریست تصادفی دیدی.</td></tr>
+      <tr><td>نمایشگر OLED کوچک</td><td>۱</td><td>نمایش وضعیت ثبت</td><td>برای کار میدانی بدون لپ‌تاپ.</td></tr>
+      <tr><td>جعبه پروژه</td><td>۱</td><td>محفظه و مدیریت کابل</td><td>برای نسخه قابل حمل.</td></tr>
+      <tr><td>برچسب رنگی</td><td>۱ مجموعه</td><td>علامت‌گذاری محورها و کابل‌ها</td><td>برای جلوگیری از اشتباه سیم‌کشی.</td></tr>
+    </tbody>
+  </table>
+
+  <h3>۹.۳ ابزار لازم</h3>
+  <ul>
+    <li>پیچ‌گوشتی مناسب پیچ‌های پایه و براکت.</li>
+    <li>دم‌باریک یا سیم‌لخت‌کن (در صورت لحیم‌کاری).</li>
+    <li>مولتی‌متر برای بررسی ولتاژ و اتصال.</li>
+    <li>هویه و قلع (اختیاری؛ برای نسخه نهایی).</li>
+    <li>چسب حرارتی یا بست برای مهار مکانیکی (با احتیاط؛ اتصال سنسور باید صلب بماند).</li>
+    <li>کامپیوتر با Arduino IDE یا PlatformIO برای آپلود فریم‌ور.</li>
+    <li>دسترسی به چاپگر سه‌بعدی یا برش پلاستیک/آلومینیوم برای براکت (اختیاری).</li>
+  </ul>
+
+  <h3>۹.۴ جدول بودجه (بدون قیمت فرضی)</h3>
+  <p>
+    قیمت‌ها را خودت از فروشنده معتبر بگیر و در این جدول بنویس. هیچ عددی
+    در این سند به‌عنوان قیمت واقعی ارائه نشده است.
+  </p>
+  <table class="compact">
+    <thead>
+      <tr><th>دسته</th><th>قطعه</th><th>تعداد</th><th>قیمت واحد</th><th>جمع</th><th>اولویت</th></tr>
+    </thead>
+    <tbody>
+      <tr><td>الکترونیک</td><td>ESP32</td><td>۱</td><td>……</td><td>……</td><td>ضروری</td></tr>
+      <tr><td>الکترونیک</td><td>سنسور شتاب</td><td>۱</td><td>……</td><td>……</td><td>ضروری</td></tr>
+      <tr><td>الکترونیک</td><td>ماژول SD + کارت</td><td>۱</td><td>……</td><td>……</td><td>ضروری</td></tr>
+      <tr><td>مکانیک</td><td>پایه، گیره، فنر، وزنه</td><td>۱ مجموعه</td><td>……</td><td>……</td><td>ضروری</td></tr>
+      <tr><td>مکانیک</td><td>براکت و پیچ</td><td>۱ مجموعه</td><td>……</td><td>……</td><td>ضروری</td></tr>
+      <tr><td>ایمنی</td><td>سپر و عینک</td><td>۱</td><td>……</td><td>……</td><td>ضروری</td></tr>
+      <tr><td>ابزار</td><td>ترازو، کولیس، مولتی‌متر</td><td>۱</td><td>……</td><td>……</td><td>ممکن است موجود باشد</td></tr>
+      <tr><td>اختیاری</td><td>OLED، جعبه، مبدل سطح</td><td>—</td><td>……</td><td>……</td><td>اختیاری</td></tr>
+    </tbody>
+  </table>
+
+  <h3>۹.۵ چک‌لیست قبل از خرید</h3>
+  <ul class="checklist">
+    <li>هدف مشخص است: دموی آموزشی یا اندازه‌گیری واقعی؟</li>
+    <li>بازه شتاب، پهنای باند و نرخ نمونه‌برداری حساب شده است.</li>
+    <li>دیتاشیت رسمی سنسور بررسی شده است.</li>
+    <li>رابط سنسور با میکروکنترلر سازگار است.</li>
+    <li>ولتاژ منطق و تغذیه ماژول‌ها بررسی شده است.</li>
+    <li>بودجه و تأیید خرید گرفته شده است.</li>
+    <li>دسترسی به آزمایشگاه و تجهیزات مکانیکی مشخص است.</li>
+    <li>پروتکل کالیبراسیون و اعتبارسنجی نوشته شده است.</li>
+    <li>طرح ایمنی (سپر، عینک، مسیر سقوط) آماده است.</li>
+  </ul>
+</section>
+
+<!-- ================= 10 ================= -->
+<section class="section">
+  <h2><span class="num">۱۰</span>ساخت دستگاه: مونتاژ گام‌به‌گام</h2>
+  <p class="lead">
+    این بخش ترتیب مونتاژ نمونه اولیه را مشخص می‌کند. هدف، رسیدن به یک
+    دستگاه ساده، ایمن و قابل تکرار است؛ نه ساخت یک محصول صنعتی.
+  </p>
+
+  <h3>۱۰.۱ شماتیک چیدمان</h3>
+  <figure>
+    <img src="images/hardware_setup.svg" alt="شماتیک چیدمان سنسور روی جرم و اتصال به ESP32">
+    <figcaption>
+      <span class="fig-label">تصویر ۶.</span>
+      شماتیک چیدمان: پایه ثابت، فنر، جرم متحرک، سنسور نصب‌شده روی جرم،
+      کابل با مهار کشش و برد ESP32 با ذخیره‌ساز SD. سپر ایمنی با خط‌چین
+      قرمز نشان داده شده است. این تصویر شماتیک است و نه عکس دستگاه واقعی.
+    </figcaption>
+  </figure>
+  <div class="callout warn">
+    <span class="callout-title">سنسور روی جرم، نه روی پایه</span>
+    اگر هدف اندازه‌گیری شتاب جرم است، سنسور باید به جرم متحرک وصل شود.
+    نصب سنسور روی پایه، شتاب پایه را می‌سنجد و با شتاب جرم یکی نیست.
+  </div>
+
+  <h4>نکات نصب مکانیکی</h4>
+  <ul>
+    <li>سنسور را نزدیک مرکز جرم نصب کن تا چرخش جرم، شتاب جانبی و فاز را تحریف نکند.</li>
+    <li>صفحه نصب باید صلب باشد؛ فوم، چسب نرم و بست شل ارتعاش را فیلتر می‌کنند.</li>
+    <li>محور حساس سنسور را با علامت روی براکت مشخص کن و همان جهت را در فراداده ثبت کن.</li>
+    <li>کابل را با یک حلقه کوچک مهار کن تا کشش کابل به جرم منتقل نشود.</li>
+    <li>بعد از هر جابه‌جایی، پیچ‌ها و اتصالات بردبرد را دوباره بررسی کن.</li>
+  </ul>
+  <div class="callout info">
+    <span class="callout-title">قبل از بستن محفظه</span>
+    یک آزمون کوتاه بگیر و ببین سیگنال سکون و نوسان منطقی است. بعد محفظه
+    و سپر را نصب کن.
+  </div>
+
+  <h3>۱۰.۲ سیم‌کشی</h3>
+  <figure>
+    <img src="images/wiring_diagram.svg" alt="شماتیک سیم‌کشی ESP32، سنسور شتاب و ماژول SD">
+    <figcaption>
+      <span class="fig-label">تصویر ۷.</span>
+      نمای سیم‌کشی نمونه: اتصال I2C سنسور به ESP32 و اتصال SPI ماژول
+      microSD. شماره پین‌ها <strong>نمونه</strong> هستند و باید با نقشه
+      پین برد و دیتاشیت ماژول تطبیق داده شوند.
+    </figcaption>
+  </figure>
+
+  <table class="compact">
+    <thead>
+      <tr><th>سیگنال</th><th>ESP32 (نمونه)</th><th>ماژول</th><th>رنگ پیشنهادی</th><th>نکته</th></tr>
+    </thead>
+    <tbody>
+      <tr><td>تغذیه ۳.۳ ولت</td><td>3V3</td><td>VCC سنسور</td><td>قرمز</td><td>ولتاژ ماژول را با دیتاشیت چک کن.</td></tr>
+      <tr><td>زمین</td><td>GND</td><td>GND سنسور</td><td>مشکی</td><td>همه زمین‌ها مشترک باشند.</td></tr>
+      <tr><td>I2C SDA</td><td>GPIO21</td><td>SDA</td><td>سبز</td><td>پیش‌فرض رایج ESP32.</td></tr>
+      <tr><td>I2C SCL</td><td>GPIO22</td><td>SCL</td><td>آبی</td><td>پیش‌فرض رایج ESP32.</td></tr>
+      <tr><td>آدرس I2C</td><td>GND</td><td>AD0</td><td>—</td><td>آدرس 0x68؛ برای 0x69 به 3V3 وصل کن.</td></tr>
+      <tr><td>تغذیه SD</td><td>3V3</td><td>VCC ماژول SD</td><td>قرمز</td><td>ماژول‌های ۵ ولتی را با مبدل سطح بررسی کن.</td></tr>
+      <tr><td>زمین SD</td><td>GND</td><td>GND ماژول SD</td><td>مشکی</td><td>—</td></tr>
+      <tr><td>SPI CS</td><td>GPIO5</td><td>CS</td><td>نارنجی</td><td>در فریم‌ور قابل تغییر است.</td></tr>
+      <tr><td>SPI SCK</td><td>GPIO18</td><td>SCK</td><td>بنفش</td><td>سیم کوتاه.</td></tr>
+      <tr><td>SPI MOSI</td><td>GPIO23</td><td>MOSI</td><td>قهوه‌ای</td><td>—</td></tr>
+      <tr><td>SPI MISO</td><td>GPIO19</td><td>MISO</td><td>فیروزه‌ای</td><td>—</td></tr>
+      <tr><td>وقفه سنسور (اختیاری)</td><td>GPIO (انتخابی)</td><td>INT</td><td>زرد</td><td>برای این نسخه لازم نیست.</td></tr>
+    </tbody>
+  </table>
+
+  <div class="callout danger">
+    <span class="callout-title">ولتاژ منطق را جدی بگیر</span>
+    ESP32 با منطق ۳.۳ ولت کار می‌کند. اعمال ۵ ولت به پایه‌های GPIO
+    می‌تواند برد را آسیب بزند. اگر ماژولی فقط با منطق ۵ ولت کار می‌کند،
+    از مبدل سطح منطقی استفاده کن یا ماژول ۳.۳ ولتی انتخاب کن.
+  </div>
+
+  <h3>۱۰.۳ مراحل مونتاژ مکانیکی</h3>
+  <div class="step">
+    <div class="step-num">۱</div>
+    <div class="step-body">
+      <strong>قطعات را بررسی و مرتب کن</strong>
+      همه قطعات را از بسته خارج کن، شماره‌گذاری کن و دیتاشیت سنسور و برد
+      را کنار بگذار. پیچ‌ها و ابزار را در یک ظرف کوچک بگذار تا گم نشوند.
+    </div>
+  </div>
+  <div class="step">
+    <div class="step-num">۲</div>
+    <div class="step-body">
+      <strong>پایه و گیره را مونتاژ کن</strong>
+      پایه را روی میز محکم کن. گیره را در ارتفاعی ببند که فضای کافی برای
+      نوسان جرم و نصب سپر ایمنی وجود داشته باشد. پایه را با تراز بررسی کن.
+    </div>
+  </div>
+  <div class="step">
+    <div class="step-num">۳</div>
+    <div class="step-body">
+      <strong>براکت سنسور را بساز</strong>
+      سنسور باید روی یک صفحه صلب به جرم وصل شود. از فوم نرم، چسب
+      انعطاف‌پذیر یا بست شل استفاده نکن؛ این مواد ارتعاش را فیلتر می‌کنند
+      و فاز/دامنه را تغییر می‌دهند. محور حساس سنسور را روی براکت علامت بزن.
+    </div>
+  </div>
+  <div class="step">
+    <div class="step-num">۴</div>
+    <div class="step-body">
+      <strong>سنسور را روی جرم نصب کن</strong>
+      سنسور را با پیچ یا بست محکم به براکت و براکت را به جرم وصل کن.
+      مطمئن شو محور حساس در جهت حرکت عمودی جرم است. جرم کل متحرک
+      (وزنه + براکت + سنسور + پیچ) را با ترازو وزن کن و ثبت کن.
+    </div>
+  </div>
+  <div class="step">
+    <div class="step-num">۵</div>
+    <div class="step-body">
+      <strong>سیم‌کشی را روی بردبرد انجام بده</strong>
+      ابتدا زمین مشترک، بعد تغذیه، بعد سیگنال‌ها. از رنگ‌های ثابت استفاده
+      کن و هر سیم را در دفتر یادداشت کن. سیم‌ها را کوتاه نگه دار و از
+      عبور آن‌ها روی سنسور و مسیر نوسان جلوگیری کن.
+    </div>
+  </div>
+  <div class="step">
+    <div class="step-num">۶</div>
+    <div class="step-body">
+      <strong>ماژول SD را وصل کن</strong>
+      اتصال SPI را با جدول بالا تطبیق بده. کارت را قبل از روشن کردن
+      فرمت کن (FAT32). اگر ماژول رگولاتور ۳.۳ ولت دارد، تغذیه را از
+      همان بگیر؛ اگر ندارد، به ۳.۳ ولت برد وصل کن.
+    </div>
+  </div>
+  <div class="step">
+    <div class="step-num">۷</div>
+    <div class="step-body">
+      <strong>فریم‌ور را آپلود و تست کن</strong>
+      ابتدا یک اسکچ ساده برای اسکن I2C و تست SD آپلود کن. بعد فریم‌ور
+      اصلی را آپلود کن. خروجی سریال را در حالت سکون ببین: باید شتاب
+      نزدیک ۱g در محور عمودی و نویز معقول داشته باشی.
+    </div>
+  </div>
+  <div class="step">
+    <div class="step-num">۸</div>
+    <div class="step-body">
+      <strong>آزمون گرانش ایستا</strong>
+      سنسور را در جهت‌های مشخص (محور عمودی بالا/پایین، افقی) قرار بده و
+      مقدار خروجی را ثبت کن. این آزمون bias، جهت محورها و سلامت سنسور
+      را نشان می‌دهد. جزئیات در بخش ۱۲ آمده است.
+    </div>
+  </div>
+  <div class="step">
+    <div class="step-num">۹</div>
+    <div class="step-body">
+      <strong>فنر و جرم را نصب کن</strong>
+      فنر را به گیره و جرم را به فنر وصل کن. بررسی کن که نوسان عمودی
+      باشد و جرم به پایه، میز یا کابل برخورد نکند. کابل سنسور را با
+      بست به پایه مهار کن تا وزن کابل روی جرم نیفتد.
+    </div>
+  </div>
+  <div class="step">
+    <div class="step-num">۱۰</div>
+    <div class="step-body">
+      <strong>سپر ایمنی را نصب کن</strong>
+      سپر یا جعبه شفاف را طوری قرار بده که مسیر نوسان و سقوط جرم را
+      محدود کند، ولی دید و دسترسی به سنسور را نبندد. لبه‌های تیز را
+      بگیر و مطمئن شو سپر خودش به پایه محکم است.
+    </div>
+  </div>
+
+  <h3>۱۰.۴ نصب سنسور و مدیریت کابل</h3>
+  <ul>
+    <li>سنسور را در مرکز جرم یا نزدیک آن نصب کن تا چرخش جرم نتیجه را تحریف نکند.</li>
+    <li>محور حساس را با علامت روی براکت مشخص کن؛ بعداً برای تحلیل جهت نیاز داری.</li>
+    <li>کابل را از بالا یا پهلو با یک حلقه کوچک مهار کن؛ حلقه باید کشش را جذب کند، نه جرم را بکشد.</li>
+    <li>از بست کابل استفاده کن، ولی کابل را آن‌قدر محکم نبند که سیم‌ها آسیب ببینند.</li>
+    <li>اتصالات بردبرد را بعد از جابه‌جایی دوباره بررسی کن؛ سیم شل، داده پرنویز می‌دهد.</li>
+    <li>هر کابل را برچسب بزن: تغذیه، زمین، SDA، SCL، CS، SCK، MOSI، MISO.</li>
+  </ul>
+
+  <h3>۱۰.۵ محفظه و سپر ایمنی</h3>
+  <ul>
+    <li>سپر باید شفاف باشد تا حرکت جرم و کابل را ببینی.</li>
+    <li>مسیر سقوط جرم را در صورت باز شدن فنر یا اتصال محدود کن.</li>
+    <li>سپر نباید به جرم یا فنر برخورد کند و نباید ارتعاش را به پایه منتقل کند.</li>
+    <li>برای جرم‌های سنگین و فنرهای سخت، سپر مقاوم‌تر و فاصله ایمنی بیشتر لازم است.</li>
+    <li>سوراخ‌های تهویه و مسیر کابل را در محفظه پیش‌بینی کن.</li>
+  </ul>
+
+  <h3>۱۰.۶ چک‌لیست قبل از روشن کردن</h3>
+  <ul class="checklist">
+    <li>قطبیت تغذیه و ولتاژ ماژول‌ها بررسی شده است.</li>
+    <li>همه زمین‌ها به هم وصل هستند.</li>
+    <li>هیچ سیمی بین پایه‌های GPIO و تغذیه اشتباه وصل نشده است.</li>
+    <li>سنسور محکم روی جرم نصب شده و محور آن درست است.</li>
+    <li>کابل مهار شده و وزن آن روی جرم نیست.</li>
+    <li>کارت SD فرمت شده و در ماژول درست قرار گرفته است.</li>
+    <li>سپر ایمنی نصب شده و مسیر نوسان آزاد است.</li>
+    <li>جرم کل متحرک وزن و ثبت شده است.</li>
+    <li>یک آزمون کوتاه ثبت داده انجام شده و فایل CSV سالم است.</li>
+  </ul>
+</section>
+
+<!-- ================= 11 ================= -->
+<section class="section">
+  <h2><span class="num">۱۱</span>فریم‌ور و ثبت داده</h2>
+  <p class="lead">
+    فریم‌ور باید داده خام و زمان‌دار تولید کند، نه داده ساختگی. هدف این
+    بخش، تعیین حداقل‌های لازم برای یک ثبت قابل اعتماد است.
+  </p>
+
+  <h3>۱۱.۱ تصمیم‌های طراحی</h3>
+  <table>
+    <thead>
+      <tr><th>تصمیم</th><th>پیشنهاد</th><th>دلیل</th></tr>
+    </thead>
+    <tbody>
+      <tr><td>نرخ نمونه‌برداری</td><td><code>fs ≥ 10 × f_max</code>؛ برای f0 حدود ۲ هرتز، ۲۰۰ هرتز کافی است.</td><td>جلوگیری از aliasing و دقت در تخمین قله.</td></tr>
+      <tr><td>بازه سنسور</td><td>از <code>a_max</code> محاسبه‌شده بزرگ‌تر، با حاشیه.</td><td>جلوگیری از اشباع (clipping).</td></tr>
+      <tr><td>زمان‌بندی</td><td>تایمر سخت‌افزاری یا <code>esp_timer</code>، نه <code>delay()</code>.</td><td>فاصله نمونه‌ها باید یکنواخت باشد.</td></tr>
+      <tr><td>timestamp</td><td>زمان میکروثانیه از شروع ثبت.</td><td>محاسبه دوره و FFT به زمان دقیق نیاز دارد.</td></tr>
+      <tr><td>ذخیره</td><td>بافر حلقه‌ای + نوشتن دوره‌ای روی SD.</td><td>نوشتن SD در وقفه، زمان‌بندی را خراب می‌کند.</td></tr>
+      <tr><td>خطا</td><td>ثبت شکاف و نمونه‌های ازدست‌رفته؛ هیچ داده‌ای جایگزین نشود.</td><td>شفافیت علمی و جلوگیری از داده ساختگی.</td></tr>
+    </tbody>
+  </table>
+
+  <h4>۱۱.۱.۱ حداقل داده‌ای که باید ثبت شود</h4>
+  <p>قبل از نوشتن کد، مشخص کن چه چیزی باید در فایل باشد:</p>
+  <ul>
+    <li>زمان دقیق هر نمونه (ثانیه، از یک مبدأ مشخص).</li>
+    <li>شتاب خام و تبدیل‌شده در محور حساس.</li>
+    <li>شماره نمونه یا شمارنده برای تشخیص شکاف.</li>
+    <li>فراداده تنظیمات: بازه، نرخ نمونه‌برداری، فیلتر و نسخه فریم‌ور.</li>
+  </ul>
+  <div class="callout warn">
+    <span class="callout-title">سه اشتباه رایج در فریم‌ور</span>
+    <ul style="margin-bottom:0">
+      <li>استفاده از <code>delay()</code> برای تعیین نرخ نمونه‌برداری.</li>
+      <li>نوشتن روی SD داخل callback تایمر.</li>
+      <li>پر کردن شکاف داده با درون‌یابی یا داده ساختگی بدون ثبت آن.</li>
+    </ul>
+  </div>
+
+  <h3>۱۱.۲ شبه‌کد فریم‌ور</h3>
+  <pre>setup:
+  init I2C at 400 kHz
+  configure sensor: range ±2 g, DLPF ~44 Hz
+  init SD card, open data.csv, write header
+  t0 = esp_timer_get_time()
+  start timer at fs = 200 Hz
+
+timer callback:
+  set sample_flag = true
+
+sampling task:
+  wait for sample_flag
+  t = (esp_timer_get_time() - t0) / 1e6
+  raw = read_accel()
+  a = (raw - bias) * scale
+  push (t, a) into ring buffer
+
+writer task:
+  pop samples from ring buffer
+  write "t,a\n" to SD
+  flush every 100 samples
+  if buffer overflow: count dropped samples</pre>
+
+  <h3>۱۱.۳ ضرایب تبدیل سنسور</h3>
+  <p>
+    مقدار خام سنسور باید با ضریب دیتاشیت به شتاب تبدیل شود. جدول زیر
+    مقادیر رایج است؛ مقدار دقیق را با بازه‌ای که در فریم‌ور تنظیم کرده‌ای
+    تطبیق بده.
+  </p>
+  <table class="compact">
+    <thead>
+      <tr><th>سنسور</th><th>بازه</th><th>حساسیت (LSB/g)</th><th>تبدیل به m/s²</th></tr>
+    </thead>
+    <tbody>
+      <tr><td>MPU6050</td><td>±2g</td><td>16384</td><td><code>raw / 16384 × 9.80665</code></td></tr>
+      <tr><td>MPU6050</td><td>±4g</td><td>8192</td><td><code>raw / 8192 × 9.80665</code></td></tr>
+      <tr><td>MPU6050</td><td>±8g</td><td>4096</td><td><code>raw / 4096 × 9.80665</code></td></tr>
+      <tr><td>MPU6050</td><td>±16g</td><td>2048</td><td><code>raw / 2048 × 9.80665</code></td></tr>
+      <tr><td>ADXL345</td><td>±2g</td><td>256</td><td><code>raw / 256 × 9.80665</code></td></tr>
+      <tr><td>ADXL345</td><td>±4g</td><td>128</td><td><code>raw / 128 × 9.80665</code></td></tr>
+      <tr><td>ADXL345</td><td>±8g</td><td>64</td><td><code>raw / 64 × 9.80665</code></td></tr>
+      <tr><td>ADXL345</td><td>±16g</td><td>32</td><td><code>raw / 32 × 9.80665</code></td></tr>
+    </tbody>
+  </table>
+  <p class="small muted">
+    این مقادیر از دیتاشیت‌های رایج گرفته شده‌اند؛ قبل از استفاده، نسخه
+    دیتاشیت و بازه تنظیم‌شده را دوباره بررسی کن. برای ADXL345، خروجی
+    ده‌بیتی و تنظیمات FULL_RES/justify هم روی مقیاس اثر دارد.
+  </p>
+
+  <h3>۱۱.۴ قالب CSV و فراداده</h3>
+  <pre>time_s,acceleration_m_s2
+0.000000,0.0123
+0.005000,0.0456
+0.010000,0.0789</pre>
+  <ul>
+    <li>زمان بر حسب ثانیه و اکیداً صعودی.</li>
+    <li>شتاب بر حسب متر بر مجذور ثانیه.</li>
+    <li>حداقل ۳۲ نمونه؛ برای تحلیل خوب، چند صد نمونه یا بیشتر.</li>
+    <li>هیچ سطر NaN یا Inf در فایل نباشد.</li>
+    <li>encoding: UTF-8.</li>
+  </ul>
+  <p>
+    در کنار CSV یک فایل فراداده ذخیره کن. حداقل این فیلدها را بنویس:
+  </p>
+  <pre>{
+  "sensor": "MPU6050",
+  "range_g": 2,
+  "sampling_rate_hz": 200,
+  "firmware_version": "0.1.0",
+  "calibration_date": "2026-10-28",
+  "bias_m_s2": 0.0,
+  "axis": "vertical",
+  "notes": "sensor mounted on moving mass"
+}</pre>
+
+  <h3>۱۱.۵ آزمون‌های اولیه فریم‌ور</h3>
+  <ul class="checklist">
+    <li>اسکن I2C سنسور را پیدا می‌کند (آدرس 0x68 یا 0x69).</li>
+    <li>ماژول SD initialize می‌شود و فایل تست نوشته/خوانده می‌شود.</li>
+    <li>در حالت سکون، شتاب محور عمودی نزدیک ۱g است.</li>
+    <li>چرخاندن سنسور، علامت و محورها را به‌درستی تغییر می‌دهد.</li>
+    <li>نرخ نمونه‌برداری در سریال با مقدار تنظیم‌شده مطابقت دارد.</li>
+    <li>timestamp یکنواخت است و شکاف‌های بزرگ ثبت می‌شوند.</li>
+    <li>فایل CSV با نرم‌افزار قابل خواندن است.</li>
+    <li>هیچ داده ساختگی در مسیر خطا تولید نمی‌شود.</li>
+  </ul>
+</section>
+
+<!-- ================= 12 ================= -->
+<section class="section">
+  <h2><span class="num">۱۲</span>کالیبراسیون و اعتبارسنجی</h2>
+  <p class="lead">
+    یک سنسور بدون کالیبراسیون، فقط یک عدد تولید می‌کند. اعتبارسنجی یعنی
+    نشان دهیم این عدد با یک مرجع مستقل سازگار است.
+  </p>
+
+  <h3>۱۲.۱ آزمون‌های حداقلی</h3>
+  <div class="step">
+    <div class="step-num">۱</div>
+    <div class="step-body">
+      <strong>آزمون گرانش ایستا</strong>
+      سنسور را در جهت‌های مشخص قرار بده و مقدار شتاب گرانش را ثبت کن.
+      این آزمون bias و جهت محورها را نشان می‌دهد.
+    </div>
+  </div>
+  <div class="step">
+    <div class="step-num">۲</div>
+    <div class="step-body">
+      <strong>آزمون زاویه معلوم</strong>
+      سنسور را با زوایای معلوم (مثلاً ۰، ۳۰، ۴۵، ۹۰ درجه) قرار بده و
+      خروجی را با مقدار انتظاری مقایسه کن.
+    </div>
+  </div>
+  <div class="step">
+    <div class="step-num">۳</div>
+    <div class="step-body">
+      <strong>آزمون نویز در حالت ساکن</strong>
+      سنسور را بی‌حرکت بگذار و چند دقیقه داده ثبت کن. انحراف معیار و
+      رانش را محاسبه کن.
+    </div>
+  </div>
+  <div class="step">
+    <div class="step-num">۴</div>
+    <div class="step-body">
+      <strong>مقایسه با دوره دستی</strong>
+      همان جرم و فنر را با سنسور ثبت کن و دوره به‌دست‌آمده از نرم‌افزار
+      را با دوره اندازه‌گیری دستی مقایسه کن.
+    </div>
+  </div>
+  <div class="step">
+    <div class="step-num">۵</div>
+    <div class="step-body">
+      <strong>تکرارپذیری</strong>
+      نصب و اندازه‌گیری را چند بار تکرار کن. پراکندگی نتیجه را گزارش کن،
+      نه فقط بهترین عدد را.
+    </div>
+  </div>
+
+  <h3>۱۲.۲ معیار پذیرش را قبل از آزمون تعیین کن</h3>
+  <p>
+    قبل از دیدن داده، بنویس چه اختلافی با مرجع قابل قبول است و چرا.
+    بعد از دیدن داده، معیار را عوض نکن. این کار از «انتخاب کردن نتیجه
+    دلخواه» جلوگیری می‌کند.
+  </p>
+  <table class="compact">
+    <thead>
+      <tr><th>آزمون</th><th>کمیت</th><th>معیار پیشنهادی (خالی بگذار و خودت پر کن)</th><th>نتیجه</th></tr>
+    </thead>
+    <tbody>
+      <tr><td>گرانش ایستا</td><td>خطای صفر (bias)</td><td>……</td><td>……</td></tr>
+      <tr><td>زاویه معلوم</td><td>خطای نسبی</td><td>……</td><td>……</td></tr>
+      <tr><td>نویز ساکن</td><td>انحراف معیار</td><td>……</td><td>……</td></tr>
+      <tr><td>مقایسه با دستی</td><td>اختلاف فرکانس</td><td>……</td><td>……</td></tr>
+      <tr><td>تکرارپذیری</td><td>پراکندگی بین نصب‌ها</td><td>……</td><td>……</td></tr>
+    </tbody>
+  </table>
+
+  <h4>۱۲.۲.۱ چه چیزی را در گزارش ثبت کنیم؟</h4>
+  <ul>
+    <li>شناسه سنسور، بازه، نرخ نمونه‌برداری و تنظیمات فیلتر.</li>
+    <li>تاریخ، دما، نحوه نصب و محور اندازه‌گیری.</li>
+    <li>روش مرجع (کرنومتر، فیلم یا سنسور مرجع) و عدم‌قطعیت آن.</li>
+    <li>معیار پذیرشی که قبل از آزمون تعیین شده است.</li>
+    <li>نتیجه، اختلاف نسبی و پراکندگی تکرارها.</li>
+  </ul>
+
+  <h3>۱۲.۳ بودجه عدم‌قطعیت</h3>
+  <table class="compact">
+    <thead>
+      <tr><th>منبع</th><th>نوع</th><th>اثر روی نتیجه</th><th>چطور کم می‌شود؟</th></tr>
+    </thead>
+    <tbody>
+      <tr><td>نویز سنسور</td><td>تصادفی</td><td>پراکندگی شتاب و قله</td><td>میانگین‌گیری، فیلتر مناسب، نرخ نمونه بالاتر.</td></tr>
+      <tr><td>bias و رانش</td><td>سیستماتیک</td><td>جابه‌جایی صفر</td><td>کالیبراسیون در حالت سکون، کنترل دما.</td></tr>
+      <tr><td>حساسیت سنسور</td><td>سیستماتیک</td><td>مقیاس شتاب</td><td>استفاده از ضریب دیتاشیت و آزمون مرجع.</td></tr>
+      <tr><td>نصب و محور</td><td>سیستماتیک</td><td>کاهش دامنه یا تغییر فاز</td><td>نصب صلب، هم‌محوری، علامت‌گذاری محور.</td></tr>
+      <tr><td>جرم و فنر</td><td>سیستماتیک</td><td>تغییر فرکانس</td><td>وزن دقیق جرم کل، فنر خطی و سبک.</td></tr>
+      <tr><td>زمان‌بندی</td><td>تصادفی/سیستماتیک</td><td>خطای دوره و FFT</td><td>تایمر سخت‌افزاری، timestamp دقیق.</td></tr>
+      <tr><td>پردازش</td><td>روش‌محور</td><td>وابستگی به الگوریتم</td><td>مقایسه سه روش و گزارش اختلاف.</td></tr>
+    </tbody>
+  </table>
+
+  <h3>۱۲.۴ مقایسه با مرجع</h3>
+  <ol>
+    <li>جرم و فنر را دقیقاً همان‌طور که در آزمایش دستی بود نصب کن.</li>
+    <li>دامنه اولیه را کوچک و مشابه نگه دار.</li>
+    <li>با سنسور حداقل ۱۰ ثانیه داده ثبت کن.</li>
+    <li>داده را در سایت تحلیل کن و فرکانس/دوره را بردار.</li>
+    <li>اختلاف نسبی را حساب کن: <code>|f_sensor − f_manual| / f_manual × 100</code>.</li>
+    <li>اختلاف را با عدم‌قطعیت ترکیبی و معیار پذیرش مقایسه کن.</li>
+    <li>نتیجه را با تاریخ، تنظیمات و شرایط محیط گزارش کن.</li>
+  </ol>
+
+  <div class="callout warn">
+    <span class="callout-title">هیچ ادعای دقت بدون مرجع</span>
+    تا وقتی آزمون مرجع انجام نشده، فقط می‌توان گفت «سنسور داده تولید می‌کند»،
+    نه «سنسور دقیق است». اعداد دقت باید از آزمون مستند بیایند.
+  </div>
+</section>
+
+<!-- ================= 13 ================= -->
+<section class="section">
+  <h2><span class="num">۱۳</span>اتصال به نرم‌افزار و تحلیل</h2>
+  <p class="lead">
+    خروجی فریم‌ور باید همان قالب استاندارد نرم‌افزار باشد تا بدون تغییر
+    کد تحلیل، قابل استفاده باشد.
+  </p>
+
+  <h3>۱۳.۱ قالب CSV</h3>
+  <pre>time_s,acceleration_m_s2
+0.000000,0.0123
+0.005000,0.0456
+0.010000,0.0789</pre>
+  <ul>
+    <li>زمان بر حسب ثانیه و اکیداً صعودی.</li>
+    <li>شتاب بر حسب متر بر مجذور ثانیه.</li>
+    <li>حداقل ۳۲ نمونه؛ برای تحلیل خوب، چند صد نمونه یا بیشتر.</li>
+    <li>هیچ سطر NaN یا Inf در فایل نباشد.</li>
+    <li>encoding: UTF-8.</li>
+  </ul>
+
+  <h3>۱۳.۲ آپلود در سایت</h3>
+  <ol>
+    <li>سایت را با <code>.\scripts\run_web.ps1</code> اجرا کن.</li>
+    <li>در بخش «تحلیل فایل CSV»، فایل را انتخاب کن.</li>
+    <li>منبع داده را «سنسور» یا «دستی» انتخاب کن؛ «سنسور» فقط برای داده واقعی سخت‌افزار است.</li>
+    <li>اگر جرم را می‌دانی، جرم و عدم‌قطعیت آن را وارد کن.</li>
+    <li>دکمه «تحلیل کن» را بزن.</li>
+    <li>در صفحه نتیجه، کارت‌ها، جدول روش‌ها، هشدارها و نمودارها را بررسی کن.</li>
+  </ol>
+
+  <h3>۱۳.۳ بعد از تحلیل چه چیزی را بررسی کنیم؟</h3>
+  <ul>
+    <li>آیا تعداد نمونه و نرخ نمونه‌برداری با تنظیمات فریم‌ور مطابقت دارد؟</li>
+    <li>آیا هشدار jitter، gap، اشباع یا سیگنال ثابت وجود دارد؟</li>
+    <li>آیا فرکانس روش قله، FFT و برازش با هم سازگارند؟</li>
+    <li>آیا میرایی از نظر آماری معنی‌دار است یا فقط نویز؟</li>
+    <li>آیا k محاسبه‌شده با تخمین استاتیک و مرجع دستی سازگار است؟</li>
+    <li>آیا نمودار شتاب-زمان، قله‌های واقعی را نشان می‌دهد یا نویز؟</li>
+  </ul>
+
+  <div class="callout info">
+    <span class="callout-title">گزارش PDF انگلیسی است</span>
+    گزارش <code>report.pdf</code> برای ارائه فنی به انگلیسی تولید می‌شود.
+    این راهنمای فارسی، سند مستقل آموزش و ساخت است. اگر گزارش فارسی
+    لازم داری، باید در نسخه بعدی یک قالب گزارش فارسی اضافه شود؛ فعلاً
+    Matplotlib برای شکل‌دهی کامل فارسی مناسب نیست.
+  </div>
+
+  <h3>۱۳.۴ محدودیت‌های تحلیل</h3>
+  <ul>
+    <li>مدل فعلی، نوسانگر خطی ایدئال است؛ جرم فنر و میرایی غیرخطی را نادیده می‌گیرد.</li>
+    <li>عدم‌قطعیت‌های آماری، خطای کالیبراسیون، نصب و مدل را پوشش نمی‌دهند.</li>
+    <li>FFT به نمونه‌برداری یکنواخت نیاز دارد؛ در صورت jitter، بازنمونه‌گیری انجام می‌شود و در خروجی علامت می‌خورد.</li>
+    <li>روش قله به کیفیت قله‌ها و نویز حساس است.</li>
+    <li>برازش سینوسی به مدل و همگرایی حساس است.</li>
+  </ul>
+</section>
+
+<!-- ================= 14 ================= -->
+<section class="section">
+  <h2><span class="num">۱۴</span>عیب‌یابی</h2>
+  <p class="lead">
+    قبل از تغییر کد یا خرید قطعه جدید، علت را با آزمون ساده محدود کن.
+    جدول زیر از شایع‌ترین مشکلات شروع می‌شود.
+  </p>
+
+  <table class="compact">
+    <thead>
+      <tr><th>علامت</th><th>علت احتمالی</th><th>اقدام</th></tr>
+    </thead>
+    <tbody>
+      <tr><td>سریال هیچ خروجی ندارد</td><td>کابل شارژ-only، درایور، پورت اشتباه، baud اشتباه</td><td>کابل داده‌دار، درایور CP210x/CH340، پورت و baud را چک کن.</td></tr>
+      <tr><td>اسکن I2C سنسور را پیدا نمی‌کند</td><td>سیم‌کشی، تغذیه، آدرس، pull-up</td><td>ولتاژ VCC و GND را چک کن؛ SDA/SCL را جابه‌جا نکن؛ آدرس 0x68/0x69 را امتحان کن.</td></tr>
+      <tr><td>داده شتاب اشباع است</td><td>بازه سنسور کم است یا دامنه نوسان زیاد</td><td>بازه را بزرگ‌تر کن (مثلاً ±8g) یا دامنه را کم کن.</td></tr>
+      <tr><td>سیگنال پرنویز است</td><td>سیم بلند، زمین مشترک ضعیف، لرزش پایه، DLPF نامناسب</td><td>سیم را کوتاه کن، زمین را تقویت کن، پایه را محکم کن، فیلتر را تنظیم کن.</td></tr>
+      <tr><td>صفر سنسور رانش دارد</td><td>bias، دما، نصب شل</td><td>کالیبراسیون سکون، کنترل دما، نصب صلب.</td></tr>
+      <tr><td>ماژول SD initialize نمی‌شود</td><td>سیم‌کشی SPI، تغذیه، فرمت کارت، ظرفیت</td><td>اتصال CS/SCK/MOSI/MISO را چک کن؛ کارت را FAT32 فرمت کن؛ کارت کوچک‌تر امتحان کن.</td></tr>
+      <tr><td>timestamp پرش دارد</td><td>نوشتن SD در مسیر بحرانی، وقفه‌های طولانی</td><td>بافر حلقه‌ای، نوشتن دوره‌ای، خارج کردن SD از callback.</td></tr>
+      <tr><td>CSV رد می‌شود</td><td>هدر اشتباه، NaN، زمان غیرصعودی، نمونه کم، واحد غیر SI</td><td>هدر <code>time_s,acceleration_m_s2</code>، حذف NaN، مرتب کردن زمان، حداقل ۳۲ نمونه.</td></tr>
+      <tr><td>جرم جانبی می‌چرخد</td><td>ناهم‌محوری فنر و جرم، گیره شل، کابل کشیده</td><td>اتصال را وسط جرم بگذار، گیره را محکم کن، کابل را مهار کن.</td></tr>
+      <tr><td>دوره با انتظار فرق دارد</td><td>جرم کل اشتباه، فنر غیرخطی، دامنه بزرگ</td><td>کل جرم متحرک را وزن کن، دامنه را کم کن، محدوده خطی فنر را پیدا کن.</td></tr>
+      <tr><td>نتیجه بین تکرارها پراکنده است</td><td>نصب متغیر، شرایط محیط، نویز</td><td>روش نصب را استاندارد کن، شرایط را ثبت کن، میانگین و پراکندگی را گزارش کن.</td></tr>
+    </tbody>
+  </table>
+
+  <div class="callout info">
+    <span class="callout-title">قاعده عیب‌یابی</span>
+    هر بار فقط یک چیز را تغییر بده و نتیجه را ثبت کن. تغییر هم‌زمان
+    سیم‌کشی، کد و نصب، علت را نامشخص می‌کند.
+  </div>
+</section>
+
+<!-- ================= 15 ================= -->
+<section class="section">
+  <h2><span class="num">۱۵</span>ایمنی، محدودیت‌ها و سیاست علمی</h2>
+
+  <h3>۱۵.۱ ایمنی</h3>
+  <ul>
+    <li>فنر کشیده، انرژی ذخیره‌شده دارد؛ از عینک ایمنی استفاده کن.</li>
+    <li>مسیر سقوط جرم را با سپر یا جعبه محدود کن.</li>
+    <li>فنر را بیش از محدوده الاستیک نکش.</li>
+    <li>اتصالات برق و سنسور را قبل از روشن کردن بررسی کن.</li>
+    <li>با جرم‌های سنگین و فنرهای سخت، آزمایش را بدون نظارت انجام نده.</li>
+    <li>برد ESP32 و ماژول‌ها را روی سطح عایق قرار بده و از اتصال کوتاه جلوگیری کن.</li>
+    <li>هنگام لحیم‌کاری از تهویه و عینک ایمنی استفاده کن.</li>
+    <li>باتری/پاوربانک را از حرارت و آسیب مکانیکی دور نگه دار.</li>
+  </ul>
+
+  <h3>۱۵.۲ محدودیت‌های علمی</h3>
+  <ul>
+    <li>مدل فعلی، نوسانگر خطی ایدئال است؛ جرم فنر و میرایی غیرخطی را نادیده می‌گیرد.</li>
+    <li>عدم‌قطعیت‌های آماری، خطای کالیبراسیون، نصب و مدل را پوشش نمی‌دهند.</li>
+    <li>FFT به نمونه‌برداری یکنواخت نیاز دارد؛ در صورت jitter، بازنمونه‌گیری انجام می‌شود و در خروجی علامت می‌خورد.</li>
+    <li>روش قله به کیفیت قله‌ها و نویز حساس است.</li>
+    <li>برازش سینوسی به مدل و همگرایی حساس است.</li>
+    <li>نتیجه دستگاه ساخته‌شده تا قبل از کالیبراسیون و مقایسه با مرجع، فقط «داده» است، نه «اندازه‌گیری معتبر».</li>
+  </ul>
+
+  <h3>۱۵.۳ سیاست علمی پروژه</h3>
+  <ul>
+    <li>هیچ داده، عدد یا درصد خطای ساختگی تولید نمی‌شود.</li>
+    <li>داده مصنوعی همیشه با برچسب واضح مشخص می‌شود.</li>
+    <li>هیچ ادعای دقت آزمایشگاهی بدون آزمون مرجع مطرح نمی‌شود.</li>
+    <li>هر عدم‌قطعیت با روش و فرضیاتش گزارش می‌شود.</li>
+    <li>خرید قطعه فقط با تأیید کاربر و پس از بررسی نیازمندی‌ها انجام می‌شود.</li>
+    <li>تصاویر شماتیک به‌عنوان شماتیک برچسب می‌خورند و جای عکس واقعی را نمی‌گیرند.</li>
+  </ul>
+
+  <div class="callout danger">
+    <span class="callout-title">مرز فعلی</span>
+    نرم‌افزار آماده است، اما پروژه هنوز یک «دستگاه اندازه‌گیری معتبر» نیست.
+    برای رسیدن به آن، داده مرجع، سخت‌افزار، کالیبراسیون و آزمون تکرارپذیری
+    لازم است.
+  </div>
+
+  <h3>۱۵.۴ چک‌لیست قبل از انتشار نتیجه</h3>
+  <ul class="checklist keep">
+    <li>منبع داده مشخص است: واقعی، دستی یا مصنوعی.</li>
+    <li>داده مصنوعی با برچسب واضح از داده واقعی جدا شده است.</li>
+    <li>تعداد نمونه، نرخ نمونه‌برداری و هشدارهای کیفیت داده بررسی شده‌اند.</li>
+    <li>هر کمیت با عدم‌قطعیت، روش و فرضیاتش گزارش شده است.</li>
+    <li>معیار پذیرش قبل از دیدن داده تعیین شده و بعداً عوض نشده است.</li>
+    <li>نتیجه با یک مرجع مستقل (دستی یا سنسور مرجع) مقایسه شده است.</li>
+    <li>تصاویر شماتیک به‌عنوان شماتیک برچسب خورده‌اند.</li>
+  </ul>
+</section>
+
+<!-- ================= 16 ================= -->
+<section class="section">
+  <h2><span class="num">۱۶</span>مرجع سریع دستورات و فایل‌ها</h2>
+
+  <h3>۱۶.۱ دستورات</h3>
+  <pre>cd C:\path\to\project\physic
+
+# اجرای سایت
+.\scripts\run_web.ps1
+
+# اجرای دموی داده مصنوعی
+.\scripts\run_demo.ps1
+
+# تحلیل CSV
+.\scripts\run_analyze.ps1 --input data\samples\my_record.csv --mass 0.2 --u-mass 0.001 --out data\processed\my_record
+
+# اجرای آزمون‌ها
+.\scripts\run_tests.ps1</pre>
+
+  <h3>۱۶.۲ مسیرهای مهم</h3>
+  <table class="compact">
+    <thead>
+      <tr><th>مسیر</th><th>توضیح</th></tr>
+    </thead>
+    <tbody>
+      <tr><td><code>src\smart_physics_lab\</code></td><td>کد هسته تحلیل، CLI و وب</td></tr>
+      <tr><td><code>docs\</code></td><td>مستندات فارسی و راهنماها</td></tr>
+      <tr><td><code>docs\images\</code></td><td>تصاویر و شماتیک‌های این راهنما</td></tr>
+      <tr><td><code>docs\fonts\</code></td><td>فونت وزیرمتن و مجوز آن</td></tr>
+      <tr><td><code>tests\</code></td><td>آزمون‌های واحد، علمی و یکپارچه</td></tr>
+      <tr><td><code>data\processed\web\</code></td><td>خروجی اجراهای وب</td></tr>
+      <tr><td><code>data\samples\</code></td><td>نمونه‌های CSV</td></tr>
+      <tr><td><code>scripts\</code></td><td>اسکریپت‌های PowerShell</td></tr>
+    </tbody>
+  </table>
+
+  <h3>۱۶.۳ مستندات مرتبط</h3>
+  <ul class="tight">
+    <li><code>README.md</code> — شروع سریع</li>
+    <li><code>docs\TECHNICAL_DESIGN.md</code> — معماری فنی</li>
+    <li><code>docs\PHYSICS_MODEL.md</code> — مدل فیزیکی</li>
+    <li><code>docs\TEST_PLAN.md</code> — برنامه آزمون‌ها</li>
+    <li><code>docs\HARDWARE_REQUIREMENTS.md</code> — نیازمندی‌های سخت‌افزار</li>
+    <li><code>docs\DEVELOPMENT_ROADMAP.md</code> — نقشه راه</li>
+    <li><code>docs\DECISIONS.md</code> — تصمیم‌های فنی</li>
+  </ul>
+
+  <h3>۱۶.۴ قدم بعدی پیشنهادی</h3>
+  <ol class="tight">
+    <li>اگر آزمایشگاه داری: پروتکل بخش ۶ را اجرا کن و یک dataset واقعی کوچک بساز.</li>
+    <li>برگه نیازمندی بخش ۷ را پر کن.</li>
+    <li>BOM بخش ۹ را با موجودی و بودجه تطبیق بده؛ قبل از خرید تأیید بگیر.</li>
+    <li>اگر خرید تأیید شد، مونتاژ بخش ۱۰ و فریم‌ور بخش ۱۱ را انجام بده.</li>
+    <li>کالیبراسیون بخش ۱۲ و مقایسه با مرجع دستی را کامل کن.</li>
+    <li>نتیجه را با تاریخ، تنظیمات و عدم‌قطعیت‌ها مستند کن.</li>
+  </ol>
+
+  <div class="callout success">
+    <span class="callout-title">معیار پایان نسخه بعدی</span>
+    وقتی بتوانی برای یک جرم و فنر مشخص، دوره و ثابت فنر را با سنسور
+    اندازه بگیری و با مرجع دستی در محدوده عدم‌قطعیت ترکیبی منطبق کنی،
+    آن‌وقت می‌توانی درباره «دستگاه اندازه‌گیری» صحبت کنی. تا آن زمان،
+    داده تولید می‌شود، ولی ادعای دقت نمی‌شود.
+  </div>
+
+  <h3>۱۶.۵ واژه‌نامه کوتاه</h3>
+  <table class="compact glossary">
+    <thead>
+      <tr><th>واژه</th><th>معنی در این راهنما</th></tr>
+    </thead>
+    <tbody>
+      <tr><td><code>T</code></td><td>دوره تناوب؛ زمان یک نوسان کامل.</td></tr>
+      <tr><td><code>f</code></td><td>فرکانس؛ تعداد نوسان در ثانیه (<code>f = 1/T</code>).</td></tr>
+      <tr><td><code>k</code></td><td>ثابت فنر؛ برای نوسانگر خطی <code>k = 4π²m/T²</code>.</td></tr>
+      <tr><td><code>beta</code></td><td>نرخ میرایی نمایی دامنه؛ فقط در صورت معنی‌داری آماری گزارش می‌شود.</td></tr>
+      <tr><td><code>fs</code></td><td>نرخ نمونه‌برداری؛ تعداد نمونه در ثانیه.</td></tr>
+      <tr><td><code>FFT</code></td><td>تبدیل فوریه سریع؛ برای پیدا کردن فرکانس غالب سیگنال.</td></tr>
+    </tbody>
+  </table>
+
+  <div class="footer-note">
+    <span class="en">Smart Physics Lab</span> — نسخه نرم‌افزار
+    <span class="en">0.1.0</span> — <span class="en">2026-10-28</span> —
+    فونت فارسی وزیرمتن (<span class="en">Vazirmatn</span>، مجوز
+    <span class="en">OFL</span>). داده‌های مصنوعی باید با برچسب واضح مشخص
+    شوند و نباید اندازه‌گیری واقعی تلقی گردند.
+  </div>
+</section>
+
+</body>
+</html>
